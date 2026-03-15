@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapport SEO — ModeAlger.dz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+      --text: #1e293b; --muted: #64748b;
+      --red: #ef4444; --orange: #f97316; --green: #22c55e; --blue: #3b82f6;
+      --purple: #8b5cf6;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+
+    .back { position: fixed; top: 1rem; left: 1rem; z-index: 100;
+      background: #1e293b; color: #fff; padding: .4rem .9rem;
+      border-radius: 8px; text-decoration: none; font-size: .8rem; font-weight: 600;
+    }
+
+    /* HEADER */
+    .report-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff; padding: 3rem 2rem; text-align: center;
+    }
+    .report-header .badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.4);
+      color: #93c5fd; font-size: .75rem; font-weight: 700;
+      padding: .3rem .8rem; border-radius: 100px; margin-bottom: 1rem;
+      text-transform: uppercase; letter-spacing: .1em;
+    }
+    .report-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: .5rem; }
+    .report-header p { color: rgba(255,255,255,0.6); font-size: .95rem; }
+    .report-meta {
+      display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .report-meta span { font-size: .85rem; color: rgba(255,255,255,0.5); }
+    .report-meta strong { color: #fff; }
+
+    /* BODY */
+    .container { max-width: 860px; margin: 0 auto; padding: 2rem; }
+
+    /* SCORE CARD */
+    .score-overview {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .score-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; text-align: center;
+    }
+    .score-ring {
+      width: 80px; height: 80px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto .75rem;
+      font-size: 1.4rem; font-weight: 800;
+    }
+    .score-card label { font-size: .8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+
+    /* SECTIONS */
+    .section { margin-bottom: 2rem; }
+    .section-title {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .section-title .icon { font-size: 1.1rem; }
+
+    /* ISSUE CARDS */
+    .issues { display: flex; flex-direction: column; gap: .75rem; }
+    .issue {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem;
+      border-left: 4px solid var(--border);
+    }
+    .issue.critical { border-left-color: var(--red); }
+    .issue.warning { border-left-color: var(--orange); }
+    .issue.good { border-left-color: var(--green); }
+    .issue-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+    .issue-title { font-weight: 700; font-size: .95rem; }
+    .priority {
+      font-size: .7rem; font-weight: 700; padding: .2rem .6rem;
+      border-radius: 100px; text-transform: uppercase;
+    }
+    .priority.critical { background: rgba(239,68,68,0.1); color: var(--red); }
+    .priority.warning { background: rgba(249,115,22,0.1); color: var(--orange); }
+    .priority.good { background: rgba(34,197,94,0.1); color: var(--green); }
+    .issue p { font-size: .85rem; color: var(--muted); line-height: 1.6; margin-bottom: .5rem; }
+    .issue .fix { font-size: .82rem; background: #f1f5f9; padding: .5rem .75rem;
+      border-radius: 6px; color: var(--text); font-family: monospace; }
+
+    /* CHECKLIST */
+    .checklist { display: flex; flex-direction: column; gap: .5rem; }
+    .check-item {
+      display: flex; align-items: center; gap: .75rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: .85rem 1rem; font-size: .88rem;
+    }
+    .check-item.pass::before { content: '✅'; }
+    .check-item.fail::before { content: '❌'; }
+    .check-item.warn::before { content: '⚠️'; }
+
+    /* ACTION PLAN */
+    .action-table { width: 100%; border-collapse: collapse; }
+    .action-table th, .action-table td {
+      text-align: left; padding: .85rem 1rem;
+      border-bottom: 1px solid var(--border); font-size: .88rem;
+    }
+    .action-table th { background: #f1f5f9; font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; }
+    .action-table tr:hover td { background: #f8fafc; }
+
+    /* FOOTER */
+    .report-footer {
+      background: #1e293b; color: rgba(255,255,255,0.6);
+      text-align: center; padding: 2rem; font-size: .82rem; margin-top: 2rem;
+    }
+    .report-footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<a class="back" href="../../index.html">← Retour</a>
+
+<!-- HEADER -->
+<div class="report-header">
+  <span class="badge">Audit SEO Complet</span>
+  <h1>Rapport SEO — ModeAlger.dz</h1>
+  <p>Analyse technique, on-page et off-page complète</p>
+  <div class="report-meta">
+    <span><strong>Site analysé :</strong> modealger.dz</span>
+    <span><strong>Date :</strong> Mars 2026</span>
+    <span><strong>Auditrice :</strong> Chahinez</span>
+    <span><strong>Secteur :</strong> E-commerce Mode</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SCORES -->
+  <div class="score-overview">
+    <div class="score-card">
+      <div class="score-ring" style="background: rgba(249,115,22,0.1); color: #f97316;">52</div>
+      <label>Score Global</label>
+    </div>
+    <div class="score-card">
+      <div class="score-ring" style="background: rgba(239,68,68,0.1); color: #ef4444;">38</div>
+      <label>Technique</label>
+    </div>
+    <div class="score-card">
+      <div class="score-ring" style="background: rgba(249,115,22,0.1); color: #f97316;">61</div>
+      <label>On-Page</label>
+    </div>
+    <div class="score-card">
+      <div class="score-ring" style="background: rgba(34,197,94,0.1); color: #22c55e;">74</div>
+      <label>Contenu</label>
+    </div>
+    <div class="score-card">
+      <div class="score-ring" style="background: rgba(239,68,68,0.1); color: #ef4444;">29</div>
+      <label>Vitesse</label>
+    </div>
+  </div>
+
+  <!-- TECHNIQUE -->
+  <div class="section">
+    <div class="section-title"><span class="icon">⚙️</span> Problèmes Techniques Critiques</div>
+    <div class="issues">
+      <div class="issue critical">
+        <div class="issue-header">
+          <span class="issue-title">Pas de HTTPS sur les sous-pages produit</span>
+          <span class="priority critical">Critique</span>
+        </div>
+        <p>27 URLs produit servent encore en HTTP. Google pénalise les sites mixtes et Chrome affiche une alerte "Non sécurisé".</p>
+        <div class="fix">→ Forcer HTTPS dans .htaccess : RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</div>
+      </div>
+      <div class="issue critical">
+        <div class="issue-header">
+          <span class="issue-title">Temps de chargement : 8.4 secondes (mobile)</span>
+          <span class="priority critical">Critique</span>
+        </div>
+        <p>Les images produit sont servies sans compression (format PNG jusqu'à 3.2 MB). Core Web Vitals LCP > 4s.</p>
+        <div class="fix">→ Convertir toutes les images en WebP. Implémenter lazy loading. Compresser via TinyPNG ou Squoosh.</div>
+      </div>
+      <div class="issue warning">
+        <div class="issue-header">
+          <span class="issue-title">Sitemap.xml manquant</span>
+          <span class="priority warning">Important</span>
+        </div>
+        <p>Aucun sitemap soumis à Google Search Console. Les nouvelles pages produit mettent 3-6 semaines à être indexées.</p>
+        <div class="fix">→ Générer sitemap.xml avec toutes les URLs produit et le soumettre dans Google Search Console.</div>
+      </div>
+      <div class="issue warning">
+        <div class="issue-header">
+          <span class="issue-title">Balises canonical dupliquées</span>
+          <span class="priority warning">Important</span>
+        </div>
+        <p>Les pages de filtrage (/robes?couleur=rouge) génèrent du contenu dupliqué sans canonical correctement défini.</p>
+        <div class="fix">→ Ajouter &lt;link rel="canonical" href="URL-principale"&gt; sur toutes les pages filtrées.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ON-PAGE -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📝</span> Analyse On-Page</div>
+    <div class="checklist">
+      <div class="check-item fail">Balises title manquantes sur 34 pages produit (sur 89 analysées)</div>
+      <div class="check-item fail">Meta descriptions identiques sur toutes les catégories</div>
+      <div class="check-item warn">Balises H1 absentes sur 12 pages de catégorie</div>
+      <div class="check-item warn">Texte alternatif manquant sur 78% des images produit</div>
+      <div class="check-item pass">Structure URL claire et lisible (/robes/ete-2026/)</div>
+      <div class="check-item pass">Maillage interne correct entre catégories principales</div>
+      <div class="check-item pass">Fil d'Ariane (breadcrumb) présent et correctement balisé</div>
+    </div>
+  </div>
+
+  <!-- ACTION PLAN -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🎯</span> Plan d'Action Priorisé</div>
+    <table class="action-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Action</th>
+          <th>Impact</th>
+          <th>Effort</th>
+          <th>Délai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>Forcer HTTPS sur toutes les pages</td>
+          <td>🔴 Très élevé</td>
+          <td>1h</td>
+          <td>Immédiat</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Compresser et convertir images en WebP</td>
+          <td>🔴 Très élevé</td>
+          <td>4h</td>
+          <td>Semaine 1</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Générer et soumettre sitemap.xml</td>
+          <td>🟠 Élevé</td>
+          <td>1h</td>
+          <td>Semaine 1</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td>Rédiger title + meta uniques pour chaque produit</td>
+          <td>🟠 Élevé</td>
+          <td>8h</td>
+          <td>Semaine 2</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td>Ajouter alt text sur toutes les images</td>
+          <td>🟡 Moyen</td>
+          <td>3h</td>
+          <td>Semaine 2</td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td>Corriger les canonical sur pages filtrées</td>
+          <td>🟡 Moyen</td>
+          <td>2h</td>
+          <td>Semaine 3</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:2rem; margin-bottom:2rem;">
+    <h3 style="font-size:1.1rem; margin-bottom:.75rem;">📌 Conclusion</h3>
+    <p style="color:var(--muted); line-height:1.8; font-size:.9rem;">
+      Le site ModeAlger.dz présente un fort potentiel SEO freiné par des problèmes techniques basiques. En appliquant les 3 premières actions du plan (HTTPS + images + sitemap), une amélioration de <strong>+25 à +40% de trafic organique</strong> est attendue dans les 60-90 jours. Le contenu produit est de qualité — c'est l'infrastructure technique qui pénalise le référencement actuel.
+    </p>
+  </div>
+
+</div>
+
+<div class="report-footer">
+  <p>Rapport réalisé par <strong>Chahinez</strong> · Freelance SEO & Marketing Digital · Alger, Algérie</p>
+  <p style="margin-top:.4rem;">Démo portfolio — <strong>chahinez.vercel.app</strong></p>
+</div>
+
+</body>
+</html>

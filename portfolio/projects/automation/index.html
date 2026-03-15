@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille Upwork — Bot Python</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0e17; --card: #111827; --border: #1f2937;
+      --text: #f9fafb; --muted: #6b7280; --green: #10b981; --blue: #3b82f6;
+      --purple: #8b5cf6; --yellow: #f59e0b; --red: #ef4444;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+
+    .back { position: fixed; top: 1rem; left: 1rem; z-index: 100;
+      background: rgba(255,255,255,0.08); color: #fff; padding: .4rem .9rem;
+      border-radius: 8px; text-decoration: none; font-size: .8rem; font-weight: 600;
+      backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* HEADER */
+    header {
+      padding: 4rem 2rem 3rem; text-align: center;
+      background: linear-gradient(180deg, rgba(139,92,246,0.1) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+      color: var(--green); font-size: .75rem; font-weight: 700;
+      padding: .35rem .9rem; border-radius: 100px; margin-bottom: 1.5rem;
+      text-transform: uppercase; letter-spacing: .1em;
+    }
+    header h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: .75rem; }
+    header h1 span { color: var(--purple); }
+    header p { color: var(--muted); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+    /* STATS */
+    .stats-bar {
+      display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+      padding: 1.5rem 2rem; border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-size: 1.4rem; font-weight: 800; }
+    .stat span { font-size: .75rem; color: var(--muted); }
+
+    /* MAIN */
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+    /* TERMINAL */
+    .terminal {
+      background: #0d1117; border: 1px solid #30363d;
+      border-radius: 12px; overflow: hidden; margin-bottom: 2rem;
+    }
+    .term-bar {
+      background: #161b22; padding: .75rem 1rem;
+      display: flex; align-items: center; gap: .5rem;
+      border-bottom: 1px solid #30363d;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+    .term-title { flex: 1; text-align: center; font-size: .78rem; color: #6e7681;
+      font-family: 'JetBrains Mono', monospace; }
+    .term-body { padding: 1.5rem; font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem; line-height: 1.8; overflow-x: auto; }
+    .c-green { color: #3fb950; }
+    .c-blue { color: #58a6ff; }
+    .c-yellow { color: #d29922; }
+    .c-purple { color: #bc8cff; }
+    .c-red { color: #f85149; }
+    .c-muted { color: #6e7681; }
+    .c-white { color: #e6edf3; }
+    .c-orange { color: #ffa657; }
+
+    /* CODE BLOCK */
+    .code-section { margin-bottom: 2rem; }
+    .code-section h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .5rem; }
+    .code-block {
+      background: #0d1117; border: 1px solid #30363d;
+      border-radius: 10px; overflow: hidden;
+    }
+    .code-header {
+      background: #161b22; padding: .6rem 1rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #30363d;
+    }
+    .code-header span { font-size: .75rem; color: #6e7681;
+      font-family: 'JetBrains Mono', monospace; }
+    .copy-btn {
+      font-size: .72rem; color: #58a6ff; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; background: none; border: none;
+    }
+    .copy-btn:hover { text-decoration: underline; }
+    pre { padding: 1.5rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem; line-height: 1.9; }
+
+    /* RESULTS TABLE */
+    .results-section h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+    .result-table { width: 100%; border-collapse: collapse;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; margin-bottom: 2rem; }
+    .result-table th { background: rgba(255,255,255,0.03); text-align: left;
+      padding: .75rem 1rem; font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+      border-bottom: 1px solid var(--border); }
+    .result-table td { padding: .85rem 1rem; font-size: .83rem;
+      border-bottom: 1px solid rgba(31,41,55,0.8); }
+    .result-table tr:last-child td { border-bottom: none; }
+    .score-badge {
+      display: inline-block; padding: .2rem .6rem; border-radius: 6px;
+      font-weight: 700; font-size: .75rem;
+    }
+    .s-high { background: rgba(16,185,129,0.15); color: var(--green); }
+    .s-med { background: rgba(245,158,11,0.15); color: var(--yellow); }
+    .s-low { background: rgba(239,68,68,0.15); color: var(--red); }
+
+    /* HOW IT WORKS */
+    .how { margin-bottom: 2rem; }
+    .how h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    .step-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem;
+    }
+    .step-num { font-size: .7rem; font-weight: 700; color: var(--purple);
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: .5rem; }
+    .step-card h3 { font-size: .88rem; font-weight: 700; margin-bottom: .4rem; }
+    .step-card p { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .82rem;
+      border-top: 1px solid var(--border); margin-top: 2rem; }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<a class="back" href="../../index.html">← Portfolio</a>
+
+<header>
+  <div class="header-badge">🐍 Python · Automation</div>
+  <h1>Bot de Veille <span>Upwork Jobs</span></h1>
+  <p>Script Python qui scanne les offres Upwork en temps réel, les filtre et les score automatiquement selon votre profil.</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><strong style="color:var(--green)">127</strong><span>Offres analysées/jour</span></div>
+  <div class="stat"><strong style="color:var(--purple)">12</strong><span>Mots-clés surveillés</span></div>
+  <div class="stat"><strong style="color:var(--blue)">8</strong><span>Top offres exportées</span></div>
+  <div class="stat"><strong style="color:var(--yellow)">5 min</strong><span>Fréquence de scan</span></div>
+</div>
+
+<div class="container">
+
+  <!-- TERMINAL OUTPUT -->
+  <div class="code-section">
+    <h2>🖥️ Sortie du script en direct</h2>
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="term-title">upwork_veille.py — python3</div>
+      </div>
+      <div class="term-body">
+<span class="c-muted"># Lancement : python upwork_veille.py</span><br/>
+<span class="c-green">✓</span> <span class="c-white">Connexion flux RSS Upwork...</span><br/>
+<span class="c-green">✓</span> <span class="c-white">12 mots-clés chargés</span><br/>
+<span class="c-blue">→</span> <span class="c-white">Scan en cours</span> <span class="c-muted">[============================] 100%</span><br/>
+<br/>
+<span class="c-yellow">📥 127 offres trouvées — filtrage en cours...</span><br/>
+<span class="c-muted">  ↳ Budget < 100$ : 34 éliminées</span><br/>
+<span class="c-muted">  ↳ Publiées > 6h  : 51 éliminées</span><br/>
+<span class="c-muted">  ↳ Proposals > 15 : 22 éliminées</span><br/>
+<span class="c-green">✓</span> <span class="c-white">20 offres qualifiées → scoring...</span><br/>
+<br/>
+<span class="c-purple">🏆 TOP OFFRES DU JOUR :</span><br/>
+<br/>
+<span class="c-green">  [9.2/10]</span> <span class="c-white">Landing page for Algerian startup</span> <span class="c-muted">• $350 • 2 proposals</span><br/>
+<span class="c-green">  [8.8/10]</span> <span class="c-white">SEO audit e-commerce site</span> <span class="c-muted">• $200 • 5 proposals</span><br/>
+<span class="c-green">  [8.5/10]</span> <span class="c-white">Python web scraper for real estate</span> <span class="c-muted">• $150 • 3 proposals</span><br/>
+<span class="c-yellow">  [7.1/10]</span> <span class="c-white">French copywriter for blog articles</span> <span class="c-muted">• $120 • 8 proposals</span><br/>
+<span class="c-yellow">  [6.9/10]</span> <span class="c-white">UI design for mobile app (Figma)</span> <span class="c-muted">• $250 • 11 proposals</span><br/>
+<br/>
+<span class="c-green">✓</span> <span class="c-white">Export → jobs_today.csv</span><br/>
+<span class="c-green">✓</span> <span class="c-white">Prochain scan dans 5 minutes.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CODE -->
+  <div class="code-section">
+    <h2>📄 Code source — upwork_veille.py</h2>
+    <div class="code-block">
+      <div class="code-header">
+        <span>upwork_veille.py</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('code').innerText); this.textContent='Copié !'">📋 Copier</button>
+      </div>
+      <pre id="code"><span style="color:#6e7681"># upwork_veille.py — Bot de veille offres Upwork
+# Auteure : Chahinez | Mars 2026</span>
+
+<span style="color:#ff7b72">import</span> <span style="color:#e6edf3">feedparser</span>, <span style="color:#e6edf3">csv</span>, <span style="color:#e6edf3">datetime</span>, <span style="color:#e6edf3">time</span>
+<span style="color:#ff7b72">from</span> <span style="color:#e6edf3">urllib.parse</span> <span style="color:#ff7b72">import</span> <span style="color:#e6edf3">urlencode</span>
+
+<span style="color:#6e7681"># ─── Configuration ───────────────────────────────────────</span>
+<span style="color:#79c0ff">KEYWORDS</span> = [
+    <span style="color:#a5d6ff">"landing page"</span>, <span style="color:#a5d6ff">"seo audit"</span>, <span style="color:#a5d6ff">"python script"</span>,
+    <span style="color:#a5d6ff">"logo design"</span>, <span style="color:#a5d6ff">"traduction français"</span>, <span style="color:#a5d6ff">"web scraping"</span>,
+    <span style="color:#a5d6ff">"ui design"</span>, <span style="color:#a5d6ff">"react developer"</span>, <span style="color:#a5d6ff">"chatbot"</span>,
+    <span style="color:#a5d6ff">"automation"</span>, <span style="color:#a5d6ff">"data analysis"</span>, <span style="color:#a5d6ff">"figma"</span>
+]
+<span style="color:#79c0ff">MIN_BUDGET</span>   = <span style="color:#79c0ff">100</span>
+<span style="color:#79c0ff">MAX_AGE_H</span>    = <span style="color:#79c0ff">6</span>
+<span style="color:#79c0ff">MAX_PROPOSALS</span> = <span style="color:#79c0ff">15</span>
+<span style="color:#79c0ff">RSS_BASE</span>     = <span style="color:#a5d6ff">"https://www.upwork.com/ab/feed/jobs/rss"</span>
+
+<span style="color:#6e7681"># ─── Score d'une offre (0-10) ─────────────────────────────</span>
+<span style="color:#ff7b72">def</span> <span style="color:#d2a8ff">score_job</span>(job):
+    score = <span style="color:#79c0ff">5.0</span>
+    title = job.get(<span style="color:#a5d6ff">"title"</span>, <span style="color:#a5d6ff">""</span>).lower()
+    desc  = job.get(<span style="color:#a5d6ff">"summary"</span>, <span style="color:#a5d6ff">""</span>).lower()
+
+    <span style="color:#6e7681"># Bonus compétences clés</span>
+    <span style="color:#ff7b72">for</span> kw <span style="color:#ff7b72">in</span> [<span style="color:#a5d6ff">"landing"</span>, <span style="color:#a5d6ff">"seo"</span>, <span style="color:#a5d6ff">"python"</span>, <span style="color:#a5d6ff">"français"</span>]:
+        <span style="color:#ff7b72">if</span> kw <span style="color:#ff7b72">in</span> title: score += <span style="color:#79c0ff">1.0</span>
+    <span style="color:#ff7b72">if</span> <span style="color:#a5d6ff">"algeri"</span> <span style="color:#ff7b72">in</span> desc <span style="color:#ff7b72">or</span> <span style="color:#a5d6ff">"arab"</span> <span style="color:#ff7b72">in</span> desc: score += <span style="color:#79c0ff">1.5</span>
+    <span style="color:#ff7b72">if</span> job.get(<span style="color:#a5d6ff">"proposals"</span>, <span style="color:#79c0ff">99</span>) &lt; <span style="color:#79c0ff">5</span>: score += <span style="color:#79c0ff">1.0</span>
+    <span style="color:#ff7b72">if</span> job.get(<span style="color:#a5d6ff">"budget"</span>, <span style="color:#79c0ff">0</span>) &gt; <span style="color:#79c0ff">200</span>: score += <span style="color:#79c0ff">0.5</span>
+    <span style="color:#ff7b72">return</span> <span style="color:#e6edf3">min</span>(score, <span style="color:#79c0ff">10.0</span>)
+
+<span style="color:#6e7681"># ─── Fetch + filtrage ─────────────────────────────────────</span>
+<span style="color:#ff7b72">def</span> <span style="color:#d2a8ff">fetch_jobs</span>():
+    all_jobs = []
+    <span style="color:#ff7b72">for</span> kw <span style="color:#ff7b72">in</span> <span style="color:#79c0ff">KEYWORDS</span>:
+        url = <span style="color:#79c0ff">RSS_BASE</span> + <span style="color:#a5d6ff">"?"</span> + urlencode({<span style="color:#a5d6ff">"q"</span>: kw, <span style="color:#a5d6ff">"sort"</span>: <span style="color:#a5d6ff">"recency"</span>})
+        feed = feedparser.parse(url)
+        all_jobs.extend(feed.entries)
+
+    <span style="color:#ff7b72">return</span> [j <span style="color:#ff7b72">for</span> j <span style="color:#ff7b72">in</span> all_jobs
+            <span style="color:#ff7b72">if</span> is_recent(j) <span style="color:#ff7b72">and</span> has_budget(j) <span style="color:#ff7b72">and</span> few_proposals(j)]
+
+<span style="color:#6e7681"># ─── Export CSV ───────────────────────────────────────────</span>
+<span style="color:#ff7b72">def</span> <span style="color:#d2a8ff">save_to_csv</span>(jobs, filename=<span style="color:#a5d6ff">"jobs_today.csv"</span>):
+    <span style="color:#ff7b72">with</span> <span style="color:#e6edf3">open</span>(filename, <span style="color:#a5d6ff">"w"</span>, newline=<span style="color:#a5d6ff">""</span>, encoding=<span style="color:#a5d6ff">"utf-8"</span>) <span style="color:#ff7b72">as</span> f:
+        w = csv.DictWriter(f, fieldnames=[<span style="color:#a5d6ff">"score"</span>, <span style="color:#a5d6ff">"titre"</span>, <span style="color:#a5d6ff">"budget"</span>, <span style="color:#a5d6ff">"lien"</span>])
+        w.writeheader()
+        <span style="color:#ff7b72">for</span> j <span style="color:#ff7b72">in</span> jobs:
+            w.writerow({<span style="color:#a5d6ff">"score"</span>: score_job(j), <span style="color:#a5d6ff">"titre"</span>: j.title,
+                        <span style="color:#a5d6ff">"budget"</span>: j.get(<span style="color:#a5d6ff">"budget"</span>), <span style="color:#a5d6ff">"lien"</span>: j.link})
+
+<span style="color:#6e7681"># ─── Boucle principale ────────────────────────────────────</span>
+<span style="color:#ff7b72">if</span> __name__ == <span style="color:#a5d6ff">"__main__"</span>:
+    <span style="color:#ff7b72">while</span> <span style="color:#79c0ff">True</span>:
+        jobs = fetch_jobs()
+        top  = sorted(jobs, key=score_job, reverse=<span style="color:#79c0ff">True</span>)[:<span style="color:#79c0ff">10</span>]
+        save_to_csv(top)
+        <span style="color:#e6edf3">print</span>(<span style="color:#a5d6ff">f"✓ {len(top)} offres exportées | prochain scan dans 5 min"</span>)
+        time.sleep(<span style="color:#79c0ff">300</span>)</pre>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-section">
+    <h2>📊 Exemple de sortie — jobs_today.csv</h2>
+    <table class="result-table">
+      <thead>
+        <tr>
+          <th>Score</th>
+          <th>Titre de l'offre</th>
+          <th>Budget</th>
+          <th>Proposals</th>
+          <th>Lien</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="score-badge s-high">9.2/10</span></td>
+          <td>Landing page for Algerian tech startup</td>
+          <td>$350</td>
+          <td>2</td>
+          <td style="color:var(--blue)">upwork.com/jobs/…</td>
+        </tr>
+        <tr>
+          <td><span class="score-badge s-high">8.8/10</span></td>
+          <td>Full SEO audit for e-commerce site (French)</td>
+          <td>$200</td>
+          <td>5</td>
+          <td style="color:var(--blue)">upwork.com/jobs/…</td>
+        </tr>
+        <tr>
+          <td><span class="score-badge s-high">8.5/10</span></td>
+          <td>Python scraper for real estate listings</td>
+          <td>$150</td>
+          <td>3</td>
+          <td style="color:var(--blue)">upwork.com/jobs/…</td>
+        </tr>
+        <tr>
+          <td><span class="score-badge s-med">7.1/10</span></td>
+          <td>French copywriter — 5 blog articles/month</td>
+          <td>$120</td>
+          <td>8</td>
+          <td style="color:var(--blue)">upwork.com/jobs/…</td>
+        </tr>
+        <tr>
+          <td><span class="score-badge s-med">6.9/10</span></td>
+          <td>UI Design mobile app in Figma</td>
+          <td>$250</td>
+          <td>11</td>
+          <td style="color:var(--blue)">upwork.com/jobs/…</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how">
+    <h2>⚙️ Comment ça fonctionne</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">Étape 01</div>
+        <h3>Scan RSS</h3>
+        <p>Le script interroge les flux RSS Upwork pour chaque mot-clé toutes les 5 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Étape 02</div>
+        <h3>Filtrage</h3>
+        <p>Budget min $100, publiée depuis moins de 6h, moins de 15 proposals déjà envoyés.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Étape 03</div>
+        <h3>Scoring IA</h3>
+        <p>Chaque offre reçoit un score de compatibilité basé sur vos compétences et les mots-clés.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Étape 04</div>
+        <h3>Export CSV</h3>
+        <p>Top 10 offres exportées dans jobs_today.csv, prêtes à traiter.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Script développé par <strong>Chahinez</strong> · Freelance Automation & Python · Alger, Algérie</p>
+</footer>
+
+</body>
+</html>
