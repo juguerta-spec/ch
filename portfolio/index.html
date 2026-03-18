@@ -1,270 +1,397 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chahinez — Freelance Digital · Alger</title>
-  <meta name="description" content="Chahinez, freelance digitale basée à Alger. Design, développement web, SEO, automatisation et rédaction." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chahinez — Freelance Web & Marketing Digital</title>
+  <meta name="description" content="Sites web, publicité Facebook et design pour entreprises. Résultats mesurables, livraison rapide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-    :root {
-      --sand:       #F4EDE0;
-      --sand-dark:  #E3D8C8;
-      --terra:      #B85C38;
-      --terra-deep: #8C4228;
-      --gold:       #C49A3C;
-      --ink:        #1C1209;
-      --smoke:      #6B5744;
-      --mist:       #F9F5EE;
-      --white:      #FEFCF8;
-      --ff-h:       'Cormorant Garamond', Georgia, serif;
-      --ff-b:       'Plus Jakarta Sans', sans-serif;
+    :root{
+      --bg:#0C0C0C;
+      --s1:#141414;
+      --s2:#1E1E1E;
+      --border:#2A2A2A;
+      --text:#EEEEE8;
+      --muted:#888;
+      --lime:#C8FF00;
+      --lime-bg:rgba(200,255,0,.07);
+      --white:#FAFAFA;
+      --r:6px;
+      --fh:'Syne',sans-serif;
+      --fb:'DM Sans',sans-serif;
     }
 
-    html { scroll-behavior: smooth; }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
 
-    body {
-      font-family: var(--ff-b);
-      background: var(--mist);
-      color: var(--ink);
-      overflow-x: hidden;
+    /* ── NAV ── */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1rem 5vw;
+      background:rgba(12,12,12,.9);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
     }
+    .logo{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--lime);text-decoration:none;letter-spacing:-.02em}
+    .nav-links{display:flex;gap:2.5rem;list-style:none}
+    .nav-links a{font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-btn{
+      background:var(--lime);color:#0C0C0C;
+      font-family:var(--fh);font-size:.78rem;font-weight:700;
+      padding:.5rem 1.25rem;border-radius:3px;text-decoration:none;
+      letter-spacing:.04em;transition:opacity .2s
+    }
+    .nav-btn:hover{opacity:.85}
 
-    /* geometric background */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
+    /* ── HERO ── */
+    #hero{
+      min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+      padding:9rem 5vw 5rem;position:relative;overflow:hidden;
+    }
+    .hero-tag{
+      display:inline-flex;align-items:center;gap:.5rem;
+      font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--lime);margin-bottom:2.5rem;
+      animation:up .6s .1s both;
+    }
+    .hero-tag::before{content:'';width:24px;height:1px;background:var(--lime)}
+
+    h1{
+      font-family:var(--fh);
+      font-size:clamp(3rem,8vw,7rem);
+      font-weight:800;line-height:.95;
+      letter-spacing:-.03em;
+      color:var(--white);
+      margin-bottom:2rem;
+      animation:up .7s .2s both;
+    }
+    h1 .hi{color:var(--lime)}
+    h1 .dim{color:var(--muted);font-weight:400}
+
+    .hero-sub{
+      font-size:1.1rem;color:var(--muted);font-weight:300;
+      max-width:520px;line-height:1.8;margin-bottom:3rem;
+      animation:up .7s .35s both;
+    }
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:up .7s .5s both}
+    .btn-lime{
+      display:inline-block;background:var(--lime);color:#0C0C0C;
+      font-family:var(--fh);font-size:.85rem;font-weight:700;
+      padding:.9rem 2.2rem;border-radius:3px;text-decoration:none;
+      letter-spacing:.03em;transition:opacity .2s,transform .2s;
+    }
+    .btn-lime:hover{opacity:.88;transform:translateY(-1px)}
+    .btn-ghost{
+      display:inline-block;border:1px solid var(--border);color:var(--text);
+      font-size:.85rem;font-weight:500;padding:.88rem 2.2rem;
+      border-radius:3px;text-decoration:none;transition:border-color .2s,background .2s;
+    }
+    .btn-ghost:hover{border-color:var(--muted);background:var(--s1)}
+
+    .hero-stats{
+      display:flex;gap:3rem;flex-wrap:wrap;
+      margin-top:4rem;padding-top:3rem;
+      border-top:1px solid var(--border);
+      animation:up .7s .65s both;
+    }
+    .hstat strong{
+      display:block;
+      font-family:var(--fh);font-size:2.2rem;font-weight:800;
+      color:var(--white);letter-spacing:-.03em;line-height:1
+    }
+    .hstat strong span{color:var(--lime)}
+    .hstat p{font-size:.78rem;color:var(--muted);margin-top:.3rem;letter-spacing:.04em}
+
+    /* hero grid lines */
+    #hero::after{
+      content:'';position:absolute;inset:0;
       background-image:
-        repeating-linear-gradient(45deg,  transparent, transparent 28px, rgba(184,92,56,.035) 28px, rgba(184,92,56,.035) 29px),
-        repeating-linear-gradient(-45deg, transparent, transparent 28px, rgba(184,92,56,.035) 28px, rgba(184,92,56,.035) 29px);
-      pointer-events: none; z-index: 0;
+        linear-gradient(var(--border) 1px,transparent 1px),
+        linear-gradient(90deg,var(--border) 1px,transparent 1px);
+      background-size:80px 80px;
+      opacity:.3;pointer-events:none;
+      mask-image:radial-gradient(ellipse 80% 80% at 50% 0%,black 30%,transparent 100%);
     }
 
-    /* reveal animation */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
+    /* ── MARQUEE ── */
+    .marquee-wrap{
+      border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+      overflow:hidden;background:var(--s1);padding:.9rem 0;
+    }
+    .marquee-track{
+      display:flex;gap:0;
+      animation:scroll 22s linear infinite;
+      width:max-content;
+    }
+    .marquee-track span{
+      font-family:var(--fh);font-size:.8rem;font-weight:700;
+      color:var(--muted);letter-spacing:.12em;text-transform:uppercase;
+      padding:0 2.5rem;white-space:nowrap;
+    }
+    .marquee-track span.accent{color:var(--lime)}
+    @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.1rem 5vw;
-      background: rgba(249,245,238,.93);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(184,92,56,.12);
+    /* ── SECTIONS ── */
+    .sec{padding:7rem 5vw;position:relative;z-index:1}
+    .sec-label{
+      font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--lime);margin-bottom:1rem;display:block;
     }
-    .nav-logo {
-      font-family: var(--ff-h); font-size: 1.45rem; font-weight: 600;
-      color: var(--ink); text-decoration: none; letter-spacing: .02em;
+    .sec-title{
+      font-family:var(--fh);font-size:clamp(2rem,4vw,3.2rem);
+      font-weight:800;line-height:1.0;letter-spacing:-.02em;
+      color:var(--white);margin-bottom:1rem;
     }
-    .nav-logo span { color: var(--terra); }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      font-size: .78rem; font-weight: 600; letter-spacing: .1em;
-      text-transform: uppercase; color: var(--smoke);
-      text-decoration: none; transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--terra); }
-    .nav-cta {
-      background: var(--terra); color: var(--white) !important;
-      padding: .48rem 1.3rem; border-radius: 2px; font-size: .78rem !important;
-    }
-    .nav-cta:hover { background: var(--terra-deep) !important; }
+    .sec-title em{font-style:italic;font-weight:400;color:var(--muted)}
+    .sec-desc{font-size:.97rem;color:var(--muted);max-width:480px;line-height:1.85}
 
-    /* HERO */
-    #hero {
-      position: relative; min-height: 100vh;
-      display: flex; align-items: center;
-      padding: 9rem 5vw 5rem; overflow: hidden;
-    }
-    .hero-inner { position: relative; z-index: 1; max-width: 820px; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: .5rem;
-      font-size: .72rem; font-weight: 700; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--terra);
-      border: 1px solid var(--terra); padding: .32rem .9rem;
-      border-radius: 2px; margin-bottom: 2rem;
-      animation: fadeUp .6s .1s both;
-    }
-    .hero-badge::before { content: ''; width: 5px; height: 5px; background: var(--terra); border-radius: 50%; }
-    .hero-title {
-      font-family: var(--ff-h);
-      font-size: clamp(3.8rem, 8.5vw, 7.5rem);
-      font-weight: 300; line-height: .98;
-      color: var(--ink); margin-bottom: 1.6rem;
-      animation: fadeUp .7s .2s both;
-    }
-    .hero-title strong { font-weight: 600; font-style: italic; color: var(--terra); }
-    .hero-title .dot { color: var(--gold); }
-    .hero-sub {
-      font-size: 1.05rem; color: var(--smoke); font-weight: 300;
-      line-height: 1.8; max-width: 500px; margin-bottom: 2.8rem;
-      animation: fadeUp .7s .35s both;
-    }
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .5s both; }
-    .btn-primary {
-      display: inline-block; background: var(--terra); color: var(--white);
-      padding: .88rem 2.2rem; font-size: .85rem; font-weight: 600;
-      letter-spacing: .07em; text-transform: uppercase; text-decoration: none;
-      border-radius: 2px; transition: background .2s, transform .2s;
-    }
-    .btn-primary:hover { background: var(--terra-deep); transform: translateY(-1px); }
-    .btn-outline {
-      display: inline-block; border: 1.5px solid var(--ink); color: var(--ink);
-      padding: .86rem 2.2rem; font-size: .85rem; font-weight: 500;
-      letter-spacing: .07em; text-transform: uppercase; text-decoration: none;
-      border-radius: 2px; transition: all .2s;
-    }
-    .btn-outline:hover { background: var(--ink); color: var(--white); }
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.on{opacity:1;transform:none}
 
-    /* hero SVG deco */
-    .hero-deco {
-      position: absolute; right: -4vw; top: 50%; transform: translateY(-50%);
-      width: min(46vw, 540px); opacity: .9;
-      animation: fadeUp .9s .4s both;
+    /* ── SERVICES ── */
+    #services{background:var(--s1);border-top:1px solid var(--border)}
+    .svc-head{margin-bottom:3.5rem}
+    .svc-grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:1px;background:var(--border);border:1px solid var(--border);
+    }
+    .svc{
+      background:var(--s1);padding:2.2rem;
+      transition:background .2s;cursor:default;
+    }
+    .svc:hover{background:var(--s2)}
+    .svc-n{
+      font-family:var(--fh);font-size:.78rem;font-weight:700;color:var(--lime);
+      letter-spacing:.1em;margin-bottom:.9rem;
+    }
+    .svc h3{font-family:var(--fh);font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+    .svc p{font-size:.86rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+    .chip{
+      font-size:.68rem;font-weight:600;padding:.2rem .6rem;
+      border:1px solid var(--border);color:var(--muted);border-radius:2px;
+      letter-spacing:.04em;
     }
 
-    /* DIVIDER */
-    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--terra), transparent); margin: 0 5vw; opacity: .2; }
-
-    /* SECTION */
-    .sec { position: relative; z-index: 1; padding: 7rem 5vw; }
-    .sec-label { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); margin-bottom: .9rem; }
-    .sec-title { font-family: var(--ff-h); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: .9rem; }
-    .sec-title em { font-style: italic; color: var(--terra); }
-    .sec-desc { font-size: .97rem; color: var(--smoke); max-width: 520px; line-height: 1.85; }
-
-    /* SERVICES */
-    #services { background: var(--sand); }
-    .sec-head { margin-bottom: 3.5rem; }
-    .services-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1.5px; background: rgba(184,92,56,.14); border: 1.5px solid rgba(184,92,56,.14);
+    /* ── PORTFOLIO ── */
+    #portfolio{background:var(--bg)}
+    .proj-grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+      gap:1.5rem;
     }
-    .service-card {
-      background: var(--sand); padding: 2.4rem; transition: background .25s; cursor: default;
+    .proj{
+      background:var(--s1);border:1px solid var(--border);border-radius:var(--r);
+      overflow:hidden;text-decoration:none;color:inherit;display:block;
+      transition:border-color .25s,transform .3s,box-shadow .3s;
     }
-    .service-card:hover { background: var(--white); }
-    .service-num { font-family: var(--ff-h); font-size: .85rem; color: var(--terra); font-style: italic; margin-bottom: .45rem; }
-    .service-card h3 { font-family: var(--ff-h); font-size: 1.35rem; font-weight: 600; color: var(--ink); margin-bottom: .65rem; }
-    .service-card p { font-size: .87rem; color: var(--smoke); line-height: 1.7; margin-bottom: 1.2rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
-    .tag { font-size: .7rem; font-weight: 600; letter-spacing: .05em; padding: .22rem .6rem; background: rgba(184,92,56,.1); color: var(--terra-deep); border-radius: 2px; }
-
-    /* PROJECTS */
-    #portfolio { background: var(--mist); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 2rem; }
-    .project-card {
-      background: var(--white); border: 1.5px solid var(--sand-dark);
-      border-radius: 3px; overflow: hidden;
-      transition: transform .3s, box-shadow .3s; text-decoration: none; color: inherit; display: block;
+    .proj:hover{border-color:var(--lime);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+    .proj-thumb{height:210px;overflow:hidden;position:relative;flex-shrink:0}
+    .proj-body{padding:1.5rem}
+    .proj-type{
+      font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--lime);margin-bottom:.5rem;
     }
-    .project-card:hover { transform: translateY(-5px); box-shadow: 0 18px 48px rgba(28,18,9,.1); }
-    .project-preview { height: 195px; overflow: hidden; position: relative; }
-
-    /* preview: café */
-    .p-cafe {
-      background: linear-gradient(155deg, #2B1A0D 0%, #47301A 55%, #6A4020 100%);
-      height: 100%; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: .7rem; padding: 2rem;
+    .proj h3{font-family:var(--fh);font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+    .proj p{font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:1.1rem}
+    .proj-link{
+      display:inline-flex;align-items:center;gap:.45rem;
+      font-size:.8rem;font-weight:600;color:var(--lime);
+      letter-spacing:.04em;transition:gap .2s;
     }
-    .p-cafe .logo { font-family: var(--ff-h); font-size: 1.9rem; color: #D4A853; font-style: italic; }
-    .p-cafe .sub  { font-size: .65rem; letter-spacing: .22em; color: rgba(255,255,255,.45); text-transform: uppercase; }
-    .p-cafe .cta  { background: #D4A853; color: #2B1A0D; font-size: .68rem; font-weight: 700; padding: .38rem 1.2rem; border-radius: 1px; letter-spacing: .07em; margin-top: .35rem; }
+    .proj:hover .proj-link{gap:.75rem}
 
-    /* preview: SEO */
-    .p-seo { background: #F7F8FA; padding: 1.4rem; height: 100%; display: flex; flex-direction: column; gap: .7rem; }
-    .p-seo .row { display: flex; align-items: center; gap: .7rem; }
-    .p-seo .ring {
-      width: 50px; height: 50px; flex-shrink: 0;
-      background: conic-gradient(#22C55E 0% 74%, #E2E8F0 74% 100%);
-      border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;
+    /* ── PREVIEW: Restaurant "Chez Marcel" ── */
+    .pm-resto{
+      height:100%;background:#09080A;position:relative;overflow:hidden;
+      font-family:Georgia,serif;
     }
-    .p-seo .ring::after { content: ''; width: 34px; height: 34px; background: #F7F8FA; border-radius: 50%; position: absolute; }
-    .p-seo .ring-n { position: relative; z-index: 1; font-size: .72rem; font-weight: 800; color: #166534; }
-    .p-seo .t { font-size: .78rem; font-weight: 700; color: #111; }
-    .p-seo .s { font-size: .62rem; color: #777; }
-    .p-seo .bars { display: flex; flex-direction: column; gap: .38rem; }
-    .p-seo .br { display: flex; align-items: center; gap: .45rem; }
-    .p-seo .bl { font-size: .6rem; color: #555; width: 58px; flex-shrink: 0; }
-    .p-seo .bt { flex: 1; height: 5px; background: #E2E8F0; border-radius: 3px; overflow: hidden; }
-    .p-seo .bf { height: 100%; border-radius: 3px; }
+    .pm-resto .bg{
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse 100% 80% at 50% -10%,rgba(210,160,60,.12) 0%,transparent 65%);
+    }
+    .pm-resto .r-nav{
+      position:absolute;top:0;left:0;right:0;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:.65rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .pm-resto .r-logo{font-size:.9rem;color:#C8A84B;font-style:italic;letter-spacing:.02em}
+    .pm-resto .r-menu{display:flex;gap:.7rem}
+    .pm-resto .r-menu span{font-family:'DM Sans',sans-serif;font-size:.48rem;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase}
+    .pm-resto .r-center{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-46%);
+      text-align:center;width:88%;
+    }
+    .pm-resto .r-kicker{font-family:'DM Sans',sans-serif;font-size:.5rem;letter-spacing:.22em;color:#C8A84B;text-transform:uppercase;margin-bottom:.5rem}
+    .pm-resto .r-title{font-size:1.55rem;color:#F5EDD4;font-weight:400;line-height:1.05}
+    .pm-resto .r-sub{font-family:'DM Sans',sans-serif;font-size:.55rem;color:rgba(255,255,255,.35);letter-spacing:.08em;margin:.5rem 0 .8rem}
+    .pm-resto .r-cta{
+      display:inline-block;background:#C8A84B;color:#09080A;
+      font-family:'DM Sans',sans-serif;font-size:.5rem;font-weight:700;
+      padding:.3rem 1rem;letter-spacing:.12em;text-transform:uppercase;
+    }
+    .pm-resto .r-foot{
+      position:absolute;bottom:0;left:0;right:0;
+      display:flex;justify-content:center;gap:1.5rem;
+      padding:.5rem;border-top:1px solid rgba(255,255,255,.05);
+    }
+    .pm-resto .r-foot span{font-family:'DM Sans',sans-serif;font-size:.45rem;color:rgba(255,255,255,.2);letter-spacing:.1em;text-transform:uppercase}
 
-    /* preview: automation */
-    .p-auto { background: #0D1117; padding: 1.2rem 1.4rem; height: 100%; font-family: 'Courier New', monospace; font-size: .67rem; color: #8B949E; overflow: hidden; }
-    .p-auto .ln { margin-bottom: .24rem; line-height: 1.55; }
-    .p-auto .kw { color: #FF7B72; } .p-auto .fn { color: #D2A8FF; }
-    .p-auto .st { color: #A5D6FF; } .p-auto .cm { color: #8B949E; }
-    .p-auto .ok { color: #3FB950; }
+    /* ── PREVIEW: Immobilier "Prestige" ── */
+    .pm-immo{height:100%;background:#F4F2EE;overflow:hidden;font-family:'DM Sans',sans-serif}
+    .pm-immo .i-nav{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:.55rem .9rem;background:#fff;border-bottom:1px solid #E5E2DC;
+    }
+    .pm-immo .i-logo{font-family:Georgia,serif;font-size:.82rem;font-weight:400;color:#111;letter-spacing:.02em}
+    .pm-immo .i-logo b{color:#1A56DB}
+    .pm-immo .i-navlinks{display:flex;gap:.7rem}
+    .pm-immo .i-navlinks span{font-size:.48rem;color:#888;text-transform:uppercase;letter-spacing:.1em}
+    .pm-immo .i-navlinks span.active{color:#1A56DB;font-weight:700}
+    .pm-immo .i-btn{background:#1A56DB;color:#fff;font-size:.46rem;font-weight:700;padding:.2rem .55rem;border-radius:2px;letter-spacing:.06em}
+    .pm-immo .i-hero{
+      padding:.75rem .9rem .5rem;
+      background:linear-gradient(170deg,#0D1B3E 0%,#1A2F5E 100%);
+    }
+    .pm-immo .i-sub{font-size:.48rem;color:rgba(255,255,255,.45);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.25rem}
+    .pm-immo .i-htitle{font-family:Georgia,serif;font-size:1rem;color:#F0EDE6;font-weight:400;line-height:1.1}
+    .pm-immo .i-search{
+      display:flex;align-items:center;gap:.4rem;
+      background:#fff;border-radius:2px;padding:.3rem .5rem;margin-top:.45rem;
+    }
+    .pm-immo .i-search span{font-size:.5rem;color:#aaa;flex:1}
+    .pm-immo .i-search button{background:#1A56DB;color:#fff;font-size:.46rem;font-weight:700;padding:.18rem .5rem;border-radius:1px;border:0}
+    .pm-immo .i-cards{display:flex;gap:.5rem;padding:.65rem .9rem;overflow:hidden}
+    .pm-immo .ic{background:#fff;border:1px solid #E5E2DC;border-radius:2px;overflow:hidden;flex:1;min-width:0}
+    .pm-immo .ic-img{height:38px}
+    .pm-immo .ic-img.a{background:linear-gradient(135deg,#B0A090,#8A7060)}
+    .pm-immo .ic-img.b{background:linear-gradient(135deg,#8AABB0,#5A8090)}
+    .pm-immo .ic-img.c{background:linear-gradient(135deg,#A0B098,#708070)}
+    .pm-immo .ic-body{padding:.28rem .4rem}
+    .pm-immo .ic-price{font-size:.6rem;font-weight:700;color:#111}
+    .pm-immo .ic-loc{font-size:.48rem;color:#999}
+    .pm-immo .ic-tag{font-size:.42rem;color:#1A56DB;font-weight:700;margin-top:.1rem}
 
-    /* preview: dashboard */
-    .p-dash { background: #0F172A; padding: 1.2rem; height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
-    .p-dash .dc { background: #1E293B; border-radius: 3px; padding: .7rem; }
-    .p-dash .dl { font-size: .56rem; color: #64748B; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .28rem; }
-    .p-dash .dv { font-size: 1.05rem; font-weight: 700; color: #F1F5F9; }
-    .p-dash .dch { font-size: .56rem; color: #22D3EE; }
-    .p-dash .dbg { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin-top: .45rem; }
-    .p-dash .db { flex: 1; background: #334155; border-radius: 2px 2px 0 0; }
-    .p-dash .db.a { background: #38BDF8; }
-    .p-dash .dc.full { grid-column: 1/-1; }
+    /* ── PREVIEW: Facebook Ads Audit ── */
+    .pm-fb{height:100%;background:#0A0D12;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem;font-family:'DM Sans',sans-serif}
+    .pm-fb .fb-top{display:flex;align-items:center;justify-content:space-between}
+    .pm-fb .fb-brand{display:flex;align-items:center;gap:.4rem}
+    .pm-fb .fb-icon{width:16px;height:16px;background:#1877F2;border-radius:3px;display:flex;align-items:center;justify-content:center}
+    .pm-fb .fb-icon span{color:#fff;font-size:.55rem;font-weight:900}
+    .pm-fb .fb-name{font-size:.58rem;font-weight:700;color:#E4E6EB}
+    .pm-fb .fb-client{font-size:.5rem;color:#8A9BBE}
+    .pm-fb .fb-badge{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#4ADE80;font-size:.48rem;font-weight:700;padding:.15rem .45rem;border-radius:2px;letter-spacing:.06em}
+    .pm-fb .fb-divider{height:1px;background:var(--border)}
+    .pm-fb .fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    .pm-fb .fb-col{background:#111520;border-radius:3px;padding:.55rem}
+    .pm-fb .fb-col.win{background:#071A0E;border:1px solid rgba(34,197,94,.2)}
+    .pm-fb .fb-period{font-size:.46rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.45rem}
+    .pm-fb .fb-period.b{color:#555}
+    .pm-fb .fb-period.a{color:#4ADE80}
+    .pm-fb .fb-metric{font-size:.44rem;color:#555;text-transform:uppercase;letter-spacing:.06em}
+    .pm-fb .fb-val{font-size:.8rem;font-weight:800;line-height:1.1}
+    .pm-fb .fb-val.red{color:#F87171}
+    .pm-fb .fb-val.grn{color:#4ADE80}
+    .pm-fb .fb-row{margin-bottom:.3rem}
+    .pm-fb .fb-gain{
+      display:flex;align-items:center;justify-content:center;gap:.3rem;
+      background:rgba(34,197,94,.1);border-radius:2px;padding:.28rem;
+    }
+    .pm-fb .fb-gain-t{font-size:.52rem;font-weight:700;color:#4ADE80}
 
-    .project-body { padding: 1.6rem; }
-    .project-type { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--terra); margin-bottom: .45rem; }
-    .project-card h3 { font-family: var(--ff-h); font-size: 1.3rem; font-weight: 600; color: var(--ink); margin-bottom: .55rem; }
-    .project-card p { font-size: .86rem; color: var(--smoke); line-height: 1.7; margin-bottom: 1.2rem; }
-    .project-link { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 600; color: var(--terra); transition: gap .2s; }
-    .project-link:hover { gap: .7rem; }
+    /* ── PREVIEW: Clinique ── */
+    .pm-clinic{height:100%;background:#fff;overflow:hidden;font-family:'DM Sans',sans-serif}
+    .pm-clinic .cn-nav{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:.55rem .9rem;border-bottom:1px solid #F0EEF0;background:#fff;
+    }
+    .pm-clinic .cn-logo{font-family:Georgia,serif;font-size:.82rem;color:#1B1020;letter-spacing:.02em}
+    .pm-clinic .cn-logo span{color:#8B5CF6}
+    .pm-clinic .cn-btn{background:#8B5CF6;color:#fff;font-size:.46rem;font-weight:700;padding:.2rem .55rem;border-radius:2px}
+    .pm-clinic .cn-hero{
+      background:linear-gradient(145deg,#F3EEFF 0%,#EDE8FF 100%);
+      padding:.8rem .9rem;
+    }
+    .pm-clinic .cn-tag{font-size:.46rem;color:#8B5CF6;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.25rem}
+    .pm-clinic .cn-title{font-family:Georgia,serif;font-size:.98rem;color:#1B1020;line-height:1.15;margin-bottom:.4rem}
+    .pm-clinic .cn-cta{display:inline-block;background:#8B5CF6;color:#fff;font-size:.46rem;font-weight:700;padding:.25rem .65rem;border-radius:2px}
+    .pm-clinic .cn-services{display:flex;gap:.5rem;padding:.65rem .9rem}
+    .pm-clinic .cn-sc{
+      flex:1;background:#F8F6FF;border:1px solid #EDE8FF;border-radius:2px;
+      padding:.4rem .5rem;text-align:center;
+    }
+    .pm-clinic .cn-sc-icon{font-size:.9rem;display:block;margin-bottom:.15rem}
+    .pm-clinic .cn-sc-name{font-size:.5rem;font-weight:600;color:#1B1020}
+    .pm-clinic .cn-sc-desc{font-size:.44rem;color:#888;margin-top:.05rem}
 
-    /* STATS */
-    #stats { background: var(--ink); padding: 5rem 5vw; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border: 1px solid rgba(255,255,255,.07); }
-    .stat-item { padding: 2.8rem 2rem; border-right: 1px solid rgba(255,255,255,.07); text-align: center; }
-    .stat-item:last-child { border-right: none; }
-    .stat-num { font-family: var(--ff-h); font-size: 3.2rem; font-weight: 300; color: var(--white); line-height: 1; margin-bottom: .4rem; }
-    .stat-num span { color: var(--terra); }
-    .stat-label { font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.38); }
+    /* ── RESULTS BAR ── */
+    #results{
+      background:var(--lime);padding:4rem 5vw;
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:0;
+    }
+    .res-item{
+      padding:1.5rem 2rem;border-right:1px solid rgba(0,0,0,.15);
+      text-align:center;
+    }
+    .res-item:last-child{border-right:none}
+    .res-num{font-family:var(--fh);font-size:2.8rem;font-weight:800;color:#0C0C0C;line-height:1;letter-spacing:-.03em}
+    .res-label{font-size:.72rem;font-weight:600;color:rgba(0,0,0,.55);letter-spacing:.08em;margin-top:.35rem;text-transform:uppercase}
 
-    /* PROCESS */
-    #process { background: var(--sand); }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; margin-top: 3rem; }
-    .step { display: flex; flex-direction: column; gap: .7rem; }
-    .step-n { font-family: var(--ff-h); font-size: 2.8rem; font-weight: 300; color: rgba(184,92,56,.25); line-height: 1; }
-    .step h3 { font-family: var(--ff-h); font-size: 1.2rem; font-weight: 600; color: var(--ink); }
-    .step p { font-size: .86rem; color: var(--smoke); line-height: 1.7; }
+    /* ── PROCESS ── */
+    #process{background:var(--s1);border-top:1px solid var(--border)}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:3.5rem}
+    .step{padding:2rem;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);position:relative;overflow:hidden}
+    .step::before{
+      content:attr(data-n);
+      position:absolute;right:1.2rem;top:.8rem;
+      font-family:var(--fh);font-size:4rem;font-weight:800;
+      color:rgba(200,255,0,.05);line-height:1;pointer-events:none;
+    }
+    .step-n{
+      display:inline-block;
+      font-family:var(--fh);font-size:.72rem;font-weight:800;
+      color:var(--lime);letter-spacing:.12em;margin-bottom:1rem;
+    }
+    .step h3{font-family:var(--fh);font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+    .step p{font-size:.85rem;color:var(--muted);line-height:1.7}
 
-    /* TOOLS */
-    .tools-strip { background: var(--ink); padding: 2.2rem 5vw; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; border-top: 1px solid rgba(255,255,255,.06); }
-    .tool-chip { font-size: .78rem; font-weight: 500; color: rgba(255,255,255,.45); padding: .4rem .9rem; border: 1px solid rgba(255,255,255,.1); border-radius: 2px; }
+    /* ── CTA ── */
+    #cta{
+      padding:8rem 5vw;text-align:center;
+      background:var(--bg);border-top:1px solid var(--border);
+    }
+    .cta-inner{max-width:640px;margin:0 auto}
+    #cta .sec-title{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:1.5rem}
+    .cta-desc{font-size:1rem;color:var(--muted);line-height:1.9;margin-bottom:3rem}
 
-    /* CTA */
-    #cta { background: var(--terra); padding: 7rem 5vw; text-align: center; }
-    #cta .sec-label { color: rgba(255,255,255,.55); }
-    #cta .sec-title { color: var(--white); margin-bottom: 1.4rem; }
-    #cta .sec-title em { color: rgba(255,255,255,.65); }
-    .cta-desc { font-size: 1.05rem; color: rgba(255,255,255,.72); line-height: 1.85; margin-bottom: 2.8rem; max-width: 560px; margin-left: auto; margin-right: auto; }
-    .btn-white { display: inline-block; background: var(--white); color: var(--terra); padding: .95rem 2.8rem; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all .2s; }
-    .btn-white:hover { background: var(--ink); color: var(--white); }
+    /* ── FOOTER ── */
+    footer{
+      background:var(--s1);padding:2.5rem 5vw;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+      border-top:1px solid var(--border);
+    }
+    .f-logo{font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--lime)}
+    .f-copy{font-size:.78rem;color:var(--muted)}
+    .f-link{font-size:.78rem;color:var(--text);text-decoration:none;letter-spacing:.06em;transition:color .2s}
+    .f-link:hover{color:var(--lime)}
 
-    /* FOOTER */
-    footer { background: var(--ink); padding: 2.8rem 5vw; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .footer-logo { font-family: var(--ff-h); font-size: 1.15rem; color: var(--sand); font-style: italic; }
-    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.28); }
-    .footer-link { font-size: .78rem; color: var(--terra); text-decoration: none; letter-spacing: .06em; }
-    .footer-link:hover { color: var(--gold); }
+    /* ── ANIMATIONS ── */
+    @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-    /* animations */
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-
-    /* responsive */
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero-deco { display: none; }
-      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.07); }
-      .stat-item:last-child { border-bottom: none; }
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      .nav-links{display:none}
+      .hero-stats{gap:2rem}
+      h1{letter-spacing:-.02em}
+      .res-item{border-right:none;border-bottom:1px solid rgba(0,0,0,.15)}
+      .res-item:last-child{border-bottom:none}
     }
   </style>
 </head>
@@ -272,267 +399,373 @@
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="#hero">C<span>.</span></a>
+  <a class="logo" href="#hero">C.</a>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#portfolio">Portfolio</a></li>
     <li><a href="#process">Process</a></li>
-    <li><a href="https://www.upwork.com" target="_blank" class="nav-cta">Upwork ↗</a></li>
   </ul>
+  <a class="nav-btn" href="https://www.upwork.com" target="_blank">Upwork ↗</a>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-inner">
-    <div class="hero-badge">Disponible · Alger, Algérie</div>
-    <h1 class="hero-title">
-      Design<span class="dot">.</span><br>
-      Code<span class="dot">.</span><br>
-      <strong>Résultats.</strong>
-    </h1>
-    <p class="hero-sub">
-      Freelance digitale basée à Alger. Je livre des sites web, identités visuelles,
-      audits SEO et automatisations Python — vite et bien.
-    </p>
-    <div class="hero-actions">
-      <a href="#portfolio" class="btn-primary">Voir mes projets</a>
-      <a href="#cta" class="btn-outline">Travailler ensemble</a>
+  <div class="hero-tag">Freelance Web & Marketing Digital</div>
+  <h1>
+    Votre business<br>
+    mérite un site<br>
+    <span class="hi">qui vend.</span>
+  </h1>
+  <p class="hero-sub">
+    Je crée des sites web haute performance et gère des campagnes Facebook
+    qui génèrent de vrais résultats — pour restaurants, boutiques et PME.
+  </p>
+  <div class="hero-actions">
+    <a href="#portfolio" class="btn-lime">Voir mes projets</a>
+    <a href="#cta" class="btn-ghost">Me contacter</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat">
+      <strong>3.8<span>×</span></strong>
+      <p>ROAS moyen généré</p>
+    </div>
+    <div class="hstat">
+      <strong>48<span>h</span></strong>
+      <p>Délai de livraison</p>
+    </div>
+    <div class="hstat">
+      <strong>−<span>67</span>%</strong>
+      <p>CPC après optimisation</p>
+    </div>
+    <div class="hstat">
+      <strong>100<span>%</span></strong>
+      <p>Satisfaction client</p>
     </div>
   </div>
-
-  <svg class="hero-deco" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="250" cy="250" r="210" stroke="rgba(184,92,56,.07)" stroke-width="1"/>
-    <circle cx="250" cy="250" r="155" stroke="rgba(184,92,56,.09)" stroke-width="1"/>
-    <circle cx="250" cy="250" r="100" stroke="rgba(184,92,56,.11)" stroke-width="1"/>
-    <rect x="102" y="102" width="296" height="296" stroke="rgba(196,154,60,.1)" stroke-width="1" transform="rotate(45 250 250)"/>
-    <rect x="147" y="147" width="206" height="206" stroke="rgba(196,154,60,.09)" stroke-width="1" transform="rotate(45 250 250)"/>
-    <rect x="185" y="185" width="130" height="130" stroke="rgba(196,154,60,.14)" stroke-width="1" transform="rotate(45 250 250)"/>
-    <circle cx="250" cy="250" r="5" fill="rgba(184,92,56,.5)"/>
-    <circle cx="250" cy="40"  r="3" fill="rgba(196,154,60,.35)"/>
-    <circle cx="250" cy="460" r="3" fill="rgba(196,154,60,.35)"/>
-    <circle cx="40"  cy="250" r="3" fill="rgba(196,154,60,.35)"/>
-    <circle cx="460" cy="250" r="3" fill="rgba(196,154,60,.35)"/>
-    <line x1="250" y1="40"  x2="250" y2="460" stroke="rgba(184,92,56,.04)" stroke-width="1"/>
-    <line x1="40"  y1="250" x2="460" y2="250" stroke="rgba(184,92,56,.04)" stroke-width="1"/>
-  </svg>
 </section>
 
-<div class="divider"></div>
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Sites Web</span><span class="accent">·</span>
+    <span>Publicité Facebook</span><span class="accent">·</span>
+    <span>Design UI/UX</span><span class="accent">·</span>
+    <span>Automatisation</span><span class="accent">·</span>
+    <span>Landing Pages</span><span class="accent">·</span>
+    <span>Campagnes Instagram</span><span class="accent">·</span>
+    <span>Audit Publicitaire</span><span class="accent">·</span>
+    <span>Sites Web</span><span class="accent">·</span>
+    <span>Publicité Facebook</span><span class="accent">·</span>
+    <span>Design UI/UX</span><span class="accent">·</span>
+    <span>Automatisation</span><span class="accent">·</span>
+    <span>Landing Pages</span><span class="accent">·</span>
+    <span>Campagnes Instagram</span><span class="accent">·</span>
+    <span>Audit Publicitaire</span><span class="accent">·</span>
+  </div>
+</div>
 
 <!-- SERVICES -->
 <section id="services" class="sec">
-  <div class="sec-head reveal">
-    <p class="sec-label">Ce que je fais</p>
-    <h2 class="sec-title">Mes <em>services</em></h2>
-    <p class="sec-desc">Du design à la livraison — je couvre tout le spectre digital.</p>
+  <div class="svc-head reveal">
+    <span class="sec-label">Ce que je fais</span>
+    <h2 class="sec-title">Services</h2>
+    <p class="sec-desc">Du site vitrine à la campagne pub — tout ce qu'il faut pour croître en ligne.</p>
   </div>
-  <div class="services-grid reveal">
-    <div class="service-card">
-      <div class="service-num">01</div>
-      <h3>Développement Web</h3>
-      <p>Landing pages, sites vitrines et interfaces web modernes, rapides et responsives.</p>
-      <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Vercel</span></div>
+  <div class="svc-grid reveal">
+    <div class="svc">
+      <div class="svc-n">01</div>
+      <h3>Sites Web & Landing Pages</h3>
+      <p>Sites vitrines, landing pages et portfolios modernes, rapides et pensés pour convertir.</p>
+      <div class="chips"><span class="chip">HTML/CSS</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Vercel</span></div>
     </div>
-    <div class="service-card">
-      <div class="service-num">02</div>
+    <div class="svc">
+      <div class="svc-n">02</div>
+      <h3>Publicité Facebook & Instagram</h3>
+      <p>Audit complet, restructuration des campagnes et optimisation continue pour maximiser votre ROAS.</p>
+      <div class="chips"><span class="chip">Meta Ads</span><span class="chip">A/B Testing</span><span class="chip">Retargeting</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-n">03</div>
       <h3>Design UI/UX</h3>
-      <p>Maquettes haute-fidélité, wireframes, logos et identité visuelle cohérente.</p>
-      <div class="tags"><span class="tag">Figma</span><span class="tag">Maquettes</span><span class="tag">Branding</span></div>
+      <p>Maquettes haute-fidélité, logos et identité visuelle cohérente pour votre marque.</p>
+      <div class="chips"><span class="chip">Figma</span><span class="chip">Maquettes</span><span class="chip">Branding</span></div>
     </div>
-    <div class="service-card">
-      <div class="service-num">03</div>
-      <h3>SEO & Marketing</h3>
-      <p>Audit SEO complet, contenu optimisé et stratégie réseaux sociaux pour booster votre visibilité.</p>
-      <div class="tags"><span class="tag">Audit SEO</span><span class="tag">Contenu</span><span class="tag">Social Media</span></div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">04</div>
+    <div class="svc">
+      <div class="svc-n">04</div>
       <h3>Automatisation & IA</h3>
-      <p>Scripts Python, chatbots, scraping et traitement de données pour automatiser votre workflow.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Scraping</span><span class="tag">Chatbots</span></div>
+      <p>Scripts Python, chatbots et workflows automatisés pour gagner du temps et réduire les coûts.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Chatbots</span><span class="chip">Scraping</span></div>
     </div>
-    <div class="service-card">
-      <div class="service-num">05</div>
-      <h3>Rédaction & Traduction</h3>
-      <p>Copywriting, articles de blog et traduction professionnelle français ↔ arabe.</p>
-      <div class="tags"><span class="tag">Français</span><span class="tag">Arabe</span><span class="tag">Copywriting</span></div>
+    <div class="svc">
+      <div class="svc-n">05</div>
+      <h3>Contenu & Rédaction</h3>
+      <p>Copywriting, articles de blog et textes publicitaires qui engagent et convertissent.</p>
+      <div class="chips"><span class="chip">Copywriting</span><span class="chip">Blog</span><span class="chip">Ads Copy</span></div>
     </div>
   </div>
 </section>
 
 <!-- PORTFOLIO -->
 <section id="portfolio" class="sec">
-  <div class="sec-head reveal">
-    <p class="sec-label">Projets récents</p>
-    <h2 class="sec-title">Mon <em>travail</em></h2>
-    <p class="sec-desc">Livrables concrets et cliquables — explorez chaque projet.</p>
+  <div class="reveal" style="margin-bottom:3.5rem">
+    <span class="sec-label">Portfolio</span>
+    <h2 class="sec-title">Projets <em>réels</em></h2>
+    <p class="sec-desc">Des livrables concrets et cliquables — explorez chaque projet.</p>
   </div>
-  <div class="projects-grid">
+  <div class="proj-grid">
 
-    <a class="project-card reveal" href="projects/landing-cafe/">
-      <div class="project-preview">
-        <div class="p-cafe">
-          <div class="logo">Café Alger</div>
-          <div class="sub">Depuis 1962 · Alger-Centre</div>
-          <div class="cta">Réserver une table</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-type">Landing Page</div>
-        <h3>Café Alger</h3>
-        <p>Landing page pour un café traditionnel algérois. Menu, galerie et réservation en ligne.</p>
-        <span class="project-link">Voir le projet →</span>
-      </div>
-    </a>
-
-    <a class="project-card reveal" href="projects/seo-report/">
-      <div class="project-preview">
-        <div class="p-seo">
-          <div class="row">
-            <div class="ring"><span class="ring-n">74</span></div>
-            <div><div class="t">Rapport SEO — TechStore.dz</div><div class="s">Audit complet · Mars 2026</div></div>
-          </div>
-          <div class="bars">
-            <div class="br"><span class="bl">Performance</span><div class="bt"><div class="bf" style="width:82%;background:#22C55E"></div></div></div>
-            <div class="br"><span class="bl">On-page SEO</span><div class="bt"><div class="bf" style="width:65%;background:#FBBF24"></div></div></div>
-            <div class="br"><span class="bl">Backlinks</span><div class="bt"><div class="bf" style="width:41%;background:#EF4444"></div></div></div>
-            <div class="br"><span class="bl">Mobile</span><div class="bt"><div class="bf" style="width:91%;background:#22C55E"></div></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-type">Audit SEO</div>
-        <h3>Rapport SEO — TechStore.dz</h3>
-        <p>Audit SEO technique complet avec scores, problèmes identifiés et plan d'action priorisé.</p>
-        <span class="project-link">Voir le projet →</span>
-      </div>
-    </a>
-
-    <a class="project-card reveal" href="projects/automation/">
-      <div class="project-preview">
-        <div class="p-auto">
-          <div class="ln"><span class="cm"># Upwork Job Alert Bot</span></div>
-          <div class="ln"><span class="kw">import</span> requests, smtplib</div>
-          <div class="ln"><span class="kw">from</span> bs4 <span class="kw">import</span> BeautifulSoup</div>
-          <div class="ln">&nbsp;</div>
-          <div class="ln"><span class="kw">def</span> <span class="fn">scrape_jobs</span>(keyword):</div>
-          <div class="ln">&nbsp;&nbsp;url = <span class="st">f"...?q={keyword}"</span></div>
-          <div class="ln">&nbsp;&nbsp;jobs = <span class="fn">parse_rss</span>(url)</div>
-          <div class="ln">&nbsp;&nbsp;<span class="kw">return</span> <span class="fn">filter_jobs</span>(jobs)</div>
-          <div class="ln">&nbsp;</div>
-          <div class="ln"><span class="ok">▶</span> Found <span class="st">12 new jobs</span> · Email sent ✓</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-type">Automatisation Python</div>
-        <h3>Job Alert Bot</h3>
-        <p>Script Python qui scrape les offres Upwork, filtre et envoie des alertes email automatiques.</p>
-        <span class="project-link">Voir le projet →</span>
-      </div>
-    </a>
-
-    <a class="project-card reveal" href="projects/ui-dashboard/">
-      <div class="project-preview">
-        <div class="p-dash">
-          <div class="dc">
-            <div class="dl">Revenus</div>
-            <div class="dv">$4,280</div>
-            <div class="dch">↑ +18%</div>
-            <div class="dbg">
-              <div class="db" style="height:40%"></div><div class="db" style="height:60%"></div>
-              <div class="db" style="height:45%"></div><div class="db a" style="height:90%"></div>
-              <div class="db" style="height:70%"></div>
+    <!-- 1. Restaurant -->
+    <a class="proj reveal" href="projects/landing-cafe/">
+      <div class="proj-thumb">
+        <div class="pm-resto">
+          <div class="bg"></div>
+          <div class="r-nav">
+            <div class="r-logo">Chez Marcel</div>
+            <div class="r-menu">
+              <span>Menu</span><span>Réservation</span><span>Contact</span>
             </div>
           </div>
-          <div class="dc">
-            <div class="dl">Clients</div>
-            <div class="dv">24</div>
-            <div class="dch">↑ +4</div>
-            <div class="dbg">
-              <div class="db" style="height:35%"></div><div class="db" style="height:55%"></div>
-              <div class="db a" style="height:80%"></div><div class="db" style="height:65%"></div>
-              <div class="db" style="height:70%"></div>
-            </div>
+          <div class="r-center">
+            <div class="r-kicker">Cuisine Québécoise · Vieux-Québec</div>
+            <div class="r-title">L'art de la table<br>depuis 1987</div>
+            <div class="r-sub">Saveurs authentiques · Expérience mémorable</div>
+            <div class="r-cta">Réserver une table</div>
           </div>
-          <div class="dc full">
-            <div class="dl">Conversion</div>
-            <div class="dv" style="font-size:.85rem;color:#38BDF8">Proposals → Jobs : 34%</div>
+          <div class="r-foot">
+            <span>Menu du soir</span><span>Événements</span><span>Carte des vins</span>
           </div>
         </div>
       </div>
-      <div class="project-body">
-        <div class="project-type">Dashboard UI</div>
-        <h3>Freelance Analytics Dashboard</h3>
-        <p>Interface de suivi de performance — revenus, clients, taux de conversion, dark mode.</p>
-        <span class="project-link">Voir le projet →</span>
+      <div class="proj-body">
+        <div class="proj-type">Site Web · Restaurant</div>
+        <h3>Chez Marcel — Vieux-Québec</h3>
+        <p>Landing page complète pour restaurant gastronomique : hero animé, menu, galerie et système de réservation.</p>
+        <span class="proj-link">Voir le projet →</span>
+      </div>
+    </a>
+
+    <!-- 2. Facebook Ads -->
+    <a class="proj reveal" href="projects/seo-report/">
+      <div class="proj-thumb">
+        <div class="pm-fb">
+          <div class="fb-top">
+            <div class="fb-brand">
+              <div class="fb-icon"><span>f</span></div>
+              <div>
+                <div class="fb-name">Boutique Bloom Montréal</div>
+                <div class="fb-client">Audit publicitaire · Fév–Mars 2026</div>
+              </div>
+            </div>
+            <div class="fb-badge">OPTIMISÉ</div>
+          </div>
+          <div class="fb-divider"></div>
+          <div class="fb-grid">
+            <div class="fb-col">
+              <div class="fb-period b">Avant</div>
+              <div class="fb-row">
+                <div class="fb-metric">ROAS</div>
+                <div class="fb-val red">1.4×</div>
+              </div>
+              <div class="fb-row">
+                <div class="fb-metric">CPC</div>
+                <div class="fb-val red">$3.20</div>
+              </div>
+              <div class="fb-row">
+                <div class="fb-metric">CTR</div>
+                <div class="fb-val red">0.6%</div>
+              </div>
+            </div>
+            <div class="fb-col win">
+              <div class="fb-period a">Après</div>
+              <div class="fb-row">
+                <div class="fb-metric">ROAS</div>
+                <div class="fb-val grn">3.8×</div>
+              </div>
+              <div class="fb-row">
+                <div class="fb-metric">CPC</div>
+                <div class="fb-val grn">$0.94</div>
+              </div>
+              <div class="fb-row">
+                <div class="fb-metric">CTR</div>
+                <div class="fb-val grn">2.1%</div>
+              </div>
+            </div>
+          </div>
+          <div class="fb-gain">
+            <span class="fb-gain-t">↑ +171% de revenus publicitaires · Budget : 2 000$/mois</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">Facebook Ads · Audit & Optimisation</div>
+        <h3>Boutique Bloom — Montréal</h3>
+        <p>Audit complet des campagnes Meta Ads : restructuration, A/B testing visuels, optimisation audiences. ROAS 1.4× → 3.8×.</p>
+        <span class="proj-link">Voir le rapport →</span>
+      </div>
+    </a>
+
+    <!-- 3. Immobilier -->
+    <a class="proj reveal" href="projects/ui-dashboard/">
+      <div class="proj-thumb">
+        <div class="pm-immo">
+          <div class="i-nav">
+            <div class="i-logo">Prestige<b>IMM</b></div>
+            <div class="i-navlinks">
+              <span class="active">Acheter</span><span>Vendre</span><span>Évaluation</span>
+            </div>
+            <div class="i-btn">Nous joindre</div>
+          </div>
+          <div class="i-hero">
+            <div class="i-sub">Immobilier de prestige · Grand Montréal</div>
+            <div class="i-htitle">Trouvez la propriété<br>de vos rêves.</div>
+            <div class="i-search">
+              <span>Ville, quartier ou code postal…</span>
+              <button>Rechercher</button>
+            </div>
+          </div>
+          <div class="i-cards">
+            <div class="ic">
+              <div class="ic-img a"></div>
+              <div class="ic-body">
+                <div class="ic-price">$649 000</div>
+                <div class="ic-loc">Outremont, Mtl</div>
+                <div class="ic-tag">NOUVEAU</div>
+              </div>
+            </div>
+            <div class="ic">
+              <div class="ic-img b"></div>
+              <div class="ic-body">
+                <div class="ic-price">$428 000</div>
+                <div class="ic-loc">Laval, QC</div>
+                <div class="ic-tag">EXCLUSIF</div>
+              </div>
+            </div>
+            <div class="ic">
+              <div class="ic-img c"></div>
+              <div class="ic-body">
+                <div class="ic-price">$875 000</div>
+                <div class="ic-loc">Mont-Royal</div>
+                <div class="ic-tag">COUP DE ♥</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">Site Web · Immobilier</div>
+        <h3>PrestigeIMM — Grand Montréal</h3>
+        <p>Site vitrine pour agence immobilière : recherche de propriétés, fiches détaillées, formulaire d'évaluation gratuite.</p>
+        <span class="proj-link">Voir le projet →</span>
+      </div>
+    </a>
+
+    <!-- 4. Clinique -->
+    <a class="proj reveal" href="projects/automation/">
+      <div class="proj-thumb">
+        <div class="pm-clinic">
+          <div class="cn-nav">
+            <div class="cn-logo">Sourire<span>+</span></div>
+            <div class="cn-btn">Prendre RDV</div>
+          </div>
+          <div class="cn-hero">
+            <div class="cn-tag">Clinique Dentaire · Laval, QC</div>
+            <div class="cn-title">Un sourire sain,<br>une confiance retrouvée.</div>
+            <div style="margin-top:.5rem">
+              <div class="cn-cta">Consultation gratuite →</div>
+            </div>
+          </div>
+          <div class="cn-services">
+            <div class="cn-sc">
+              <span class="cn-sc-icon">🦷</span>
+              <div class="cn-sc-name">Blanchiment</div>
+              <div class="cn-sc-desc">Dès 299$</div>
+            </div>
+            <div class="cn-sc">
+              <span class="cn-sc-icon">✨</span>
+              <div class="cn-sc-name">Orthodontie</div>
+              <div class="cn-sc-desc">Invisalign</div>
+            </div>
+            <div class="cn-sc">
+              <span class="cn-sc-icon">🔬</span>
+              <div class="cn-sc-name">Implants</div>
+              <div class="cn-sc-desc">Consultation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">Site Web · Clinique Santé</div>
+        <h3>Sourire+ — Laval, QC</h3>
+        <p>Site vitrine pour clinique dentaire : services, équipe, prise de RDV en ligne et page de conversion optimisée.</p>
+        <span class="proj-link">Voir le projet →</span>
       </div>
     </a>
 
   </div>
 </section>
 
-<!-- STATS -->
-<section id="stats">
-  <div class="stats-grid reveal">
-    <div class="stat-item"><div class="stat-num">5<span>+</span></div><div class="stat-label">Domaines d'expertise</div></div>
-    <div class="stat-item"><div class="stat-num">48<span>h</span></div><div class="stat-label">Délai de livraison</div></div>
-    <div class="stat-item"><div class="stat-num">100<span>%</span></div><div class="stat-label">Satisfaction client</div></div>
-    <div class="stat-item"><div class="stat-num">FR<span>/</span>AR</div><div class="stat-label">Langues de travail</div></div>
-  </div>
-</section>
+<!-- RESULTS BAR -->
+<div id="results" class="reveal">
+  <div class="res-item"><div class="res-num">3.8×</div><div class="res-label">ROAS moyen</div></div>
+  <div class="res-item"><div class="res-num">−67%</div><div class="res-label">CPC après optim.</div></div>
+  <div class="res-item"><div class="res-num">48h</div><div class="res-label">Délai livraison</div></div>
+  <div class="res-item"><div class="res-num">100%</div><div class="res-label">Satisfaction</div></div>
+</div>
 
 <!-- PROCESS -->
 <section id="process" class="sec">
-  <div class="sec-head reveal">
-    <p class="sec-label">Comment je travaille</p>
-    <h2 class="sec-title">Process <em>simple</em></h2>
-    <p class="sec-desc">De votre brief à la livraison finale, en 4 étapes claires.</p>
+  <div class="reveal" style="margin-bottom:0">
+    <span class="sec-label">Comment je travaille</span>
+    <h2 class="sec-title">Process <em>en 4 étapes</em></h2>
   </div>
   <div class="steps reveal">
-    <div class="step"><div class="step-n">01</div><h3>Brief & Analyse</h3><p>Je lis votre offre, je pose 2–3 questions précises et je valide le scope exact.</p></div>
-    <div class="step"><div class="step-n">02</div><h3>Aperçu Gratuit</h3><p>Je soumets un wireframe ou exemple concret avant de commencer — sans engagement.</p></div>
-    <div class="step"><div class="step-n">03</div><h3>Livraison Rapide</h3><p>Délai moyen 48h. Code propre, fichiers organisés, documentation incluse.</p></div>
-    <div class="step"><div class="step-n">04</div><h3>Révisions Incluses</h3><p>2 rounds de révisions. Votre satisfaction est la condition de paiement.</p></div>
+    <div class="step" data-n="01">
+      <span class="step-n">01</span>
+      <h3>Brief & Analyse</h3>
+      <p>Je lis votre brief, pose 2–3 questions précises et valide le scope exact avant de commencer.</p>
+    </div>
+    <div class="step" data-n="02">
+      <span class="step-n">02</span>
+      <h3>Aperçu Gratuit</h3>
+      <p>Je vous soumets un wireframe ou un exemple concret sans engagement — pour aligner la vision.</p>
+    </div>
+    <div class="step" data-n="03">
+      <span class="step-n">03</span>
+      <h3>Livraison Rapide</h3>
+      <p>Délai moyen 48h. Code propre, fichiers organisés, documentation complète incluse.</p>
+    </div>
+    <div class="step" data-n="04">
+      <span class="step-n">04</span>
+      <h3>Révisions Incluses</h3>
+      <p>2 rounds de révisions inclus. Votre satisfaction est la condition de paiement.</p>
+    </div>
   </div>
 </section>
 
-<!-- TOOLS -->
-<div class="tools-strip">
-  <span class="tool-chip">HTML / CSS / JS</span>
-  <span class="tool-chip">React</span>
-  <span class="tool-chip">Python</span>
-  <span class="tool-chip">Figma</span>
-  <span class="tool-chip">SEO Tools</span>
-  <span class="tool-chip">Git / GitHub</span>
-  <span class="tool-chip">Vercel</span>
-  <span class="tool-chip">Notion</span>
-  <span class="tool-chip">Français · Arabe</span>
-</div>
-
 <!-- CTA -->
 <section id="cta">
-  <div class="reveal">
-    <p class="sec-label">Prêt à démarrer ?</p>
-    <h2 class="sec-title">Travaillons <em>ensemble</em></h2>
-    <p class="cta-desc">Vous avez un projet ? Décrivez-le moi et je reviens avec une proposition concrète en moins de 4 heures.</p>
-    <a href="https://www.upwork.com" target="_blank" class="btn-white">Me contacter sur Upwork ↗</a>
+  <div class="cta-inner reveal">
+    <span class="sec-label">Prêt à démarrer ?</span>
+    <h2 class="sec-title">Travaillons<br><em>ensemble.</em></h2>
+    <p class="cta-desc">Vous avez un projet web ou une campagne pub à lancer ? Décrivez-le moi et je vous réponds avec une proposition concrète en moins de 4 heures.</p>
+    <a href="https://www.upwork.com" target="_blank" class="btn-lime">Me contacter sur Upwork ↗</a>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Chahinez.</div>
-  <div class="footer-copy">© 2026 · Alger, Algérie</div>
-  <a href="https://www.upwork.com" target="_blank" class="footer-link">Upwork ↗</a>
+  <div class="f-logo">C.</div>
+  <div class="f-copy">© 2026 Chahinez — Freelance Web & Marketing</div>
+  <a href="https://www.upwork.com" target="_blank" class="f-link">Upwork ↗</a>
 </footer>
 
 <script>
   const obs = new IntersectionObserver(
-    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } }),
+    { threshold: 0.08 }
   );
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    el.style.transitionDelay = (i % 4 * 0.08) + 's';
+  document.querySelectorAll('.reveal').forEach((el,i) => {
+    el.style.transitionDelay = (i % 4 * 0.09) + 's';
     obs.observe(el);
   });
 </script>

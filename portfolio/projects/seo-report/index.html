@@ -1,295 +1,375 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rapport SEO — ModeAlger.dz</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Facebook Ads — Boutique Bloom Montréal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0;
-      --text: #1e293b; --muted: #64748b;
-      --red: #ef4444; --orange: #f97316; --green: #22c55e; --blue: #3b82f6;
-      --purple: #8b5cf6;
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#08090C;--s1:#0F1117;--s2:#161B24;
+      --border:#1E2533;--text:#E4E6EB;--muted:#8A9BBE;
+      --fb:#1877F2;--green:#22C55E;--green-bg:rgba(34,197,94,.1);--green-border:rgba(34,197,94,.25);
+      --red:#F87171;--red-bg:rgba(248,113,113,.08);
+      --lime:#C8FF00;--gold:#F5A623;
+      --fh:'Syne',sans-serif;--fb2:'DM Sans',sans-serif;
     }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--fb2);background:var(--bg);color:var(--text);overflow-x:hidden}
 
-    .back { position: fixed; top: 1rem; left: 1rem; z-index: 100;
-      background: #1e293b; color: #fff; padding: .4rem .9rem;
-      border-radius: 8px; text-decoration: none; font-size: .8rem; font-weight: 600;
+    .back{
+      position:fixed;top:1.2rem;left:1.5rem;z-index:300;
+      display:inline-flex;align-items:center;gap:.4rem;
+      font-size:.72rem;font-weight:600;letter-spacing:.08em;
+      color:var(--muted);text-decoration:none;
+      border:1px solid var(--border);padding:.35rem .8rem;border-radius:3px;
+      background:rgba(8,9,12,.8);backdrop-filter:blur(8px);transition:all .2s;
     }
+    .back:hover{color:var(--text);border-color:var(--muted)}
 
     /* HEADER */
-    .report-header {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: #fff; padding: 3rem 2rem; text-align: center;
+    header{
+      background:var(--s1);border-bottom:1px solid var(--border);
+      padding:2rem 5vw 0;
     }
-    .report-header .badge {
-      display: inline-block;
-      background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.4);
-      color: #93c5fd; font-size: .75rem; font-weight: 700;
-      padding: .3rem .8rem; border-radius: 100px; margin-bottom: 1rem;
-      text-transform: uppercase; letter-spacing: .1em;
+    .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+    .header-brand{display:flex;align-items:center;gap:1rem}
+    .fb-logo{
+      width:42px;height:42px;background:var(--fb);border-radius:8px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.4rem;font-weight:900;color:#fff;font-family:Georgia,serif;flex-shrink:0;
     }
-    .report-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: .5rem; }
-    .report-header p { color: rgba(255,255,255,0.6); font-size: .95rem; }
-    .report-meta {
-      display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .report-meta span { font-size: .85rem; color: rgba(255,255,255,0.5); }
-    .report-meta strong { color: #fff; }
+    .header-title h1{font-family:var(--fh);font-size:1.2rem;font-weight:700;color:var(--text);line-height:1.2}
+    .header-title p{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+    .header-badges{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+    .badge{font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:.25rem .7rem;border-radius:3px}
+    .badge-green{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
+    .badge-blue{background:rgba(24,119,242,.1);border:1px solid rgba(24,119,242,.3);color:#60A5FA}
+    .badge-gold{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.3);color:var(--gold)}
 
-    /* BODY */
-    .container { max-width: 860px; margin: 0 auto; padding: 2rem; }
+    /* TABS */
+    .tabs{display:flex;gap:0;margin-top:0;border-top:1px solid var(--border)}
+    .tab{
+      padding:.75rem 1.5rem;font-size:.78rem;font-weight:600;
+      color:var(--muted);border-bottom:2px solid transparent;
+      cursor:pointer;transition:all .2s;letter-spacing:.04em;
+    }
+    .tab.active{color:var(--text);border-bottom-color:var(--fb)}
 
-    /* SCORE CARD */
-    .score-overview {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem; margin-bottom: 2rem;
-    }
-    .score-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.5rem; text-align: center;
-    }
-    .score-ring {
-      width: 80px; height: 80px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto .75rem;
-      font-size: 1.4rem; font-weight: 800;
-    }
-    .score-card label { font-size: .8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    /* MAIN */
+    main{padding:3rem 5vw;max-width:1200px;margin:0 auto}
 
-    /* SECTIONS */
-    .section { margin-bottom: 2rem; }
-    .section-title {
-      font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .section-title .icon { font-size: 1.1rem; }
+    .section-title{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+    .section-title::before{content:'';width:3px;height:1em;background:var(--fb);border-radius:2px;display:inline-block}
 
-    /* ISSUE CARDS */
-    .issues { display: flex; flex-direction: column; gap: .75rem; }
-    .issue {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.25rem;
-      border-left: 4px solid var(--border);
-    }
-    .issue.critical { border-left-color: var(--red); }
-    .issue.warning { border-left-color: var(--orange); }
-    .issue.good { border-left-color: var(--green); }
-    .issue-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
-    .issue-title { font-weight: 700; font-size: .95rem; }
-    .priority {
-      font-size: .7rem; font-weight: 700; padding: .2rem .6rem;
-      border-radius: 100px; text-transform: uppercase;
-    }
-    .priority.critical { background: rgba(239,68,68,0.1); color: var(--red); }
-    .priority.warning { background: rgba(249,115,22,0.1); color: var(--orange); }
-    .priority.good { background: rgba(34,197,94,0.1); color: var(--green); }
-    .issue p { font-size: .85rem; color: var(--muted); line-height: 1.6; margin-bottom: .5rem; }
-    .issue .fix { font-size: .82rem; background: #f1f5f9; padding: .5rem .75rem;
-      border-radius: 6px; color: var(--text); font-family: monospace; }
+    /* SCORE OVERVIEW */
+    .overview{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:center;background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:2.5rem;margin-bottom:2.5rem}
+    .score-ring{position:relative;width:140px;height:140px;flex-shrink:0}
+    .score-ring svg{transform:rotate(-90deg)}
+    .score-ring .score-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .score-text .num{font-family:var(--fh);font-size:2.8rem;font-weight:800;color:var(--text);line-height:1}
+    .score-text .label{font-size:.62rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem}
+    .overview-details h2{font-family:var(--fh);font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+    .overview-details p{font-size:.9rem;color:var(--muted);line-height:1.8;max-width:560px;margin-bottom:1.5rem}
+    .overview-tags{display:flex;gap:.5rem;flex-wrap:wrap}
 
-    /* CHECKLIST */
-    .checklist { display: flex; flex-direction: column; gap: .5rem; }
-    .check-item {
-      display: flex; align-items: center; gap: .75rem;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; padding: .85rem 1rem; font-size: .88rem;
-    }
-    .check-item.pass::before { content: '✅'; }
-    .check-item.fail::before { content: '❌'; }
-    .check-item.warn::before { content: '⚠️'; }
+    /* BEFORE / AFTER */
+    .ba-title{font-family:var(--fh);font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:2rem;text-align:center}
+    .ba-title span{color:var(--green)}
+    .ba-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:center;margin-bottom:3rem}
+    .ba-col{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:2rem}
+    .ba-col.after{background:rgba(8,30,15,.8);border-color:var(--green-border)}
+    .ba-period{font-family:var(--fh);font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+    .ba-period.b{color:var(--muted)}
+    .ba-period.a{color:var(--green)}
+    .ba-metric{margin-bottom:1.5rem}
+    .ba-metric:last-child{margin-bottom:0}
+    .ba-metric-name{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+    .ba-metric-val{font-family:var(--fh);font-size:2.2rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+    .ba-metric-val.bad{color:var(--red)}
+    .ba-metric-val.good{color:var(--green)}
+    .ba-metric-sub{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+    .ba-arrow{display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--green);font-size:1.5rem}
+    .ba-arrow span{font-size:.62rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 
-    /* ACTION PLAN */
-    .action-table { width: 100%; border-collapse: collapse; }
-    .action-table th, .action-table td {
-      text-align: left; padding: .85rem 1rem;
-      border-bottom: 1px solid var(--border); font-size: .88rem;
-    }
-    .action-table th { background: #f1f5f9; font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; }
-    .action-table tr:hover td { background: #f8fafc; }
+    /* GAINS */
+    .gains-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:3rem}
+    .gain-card{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:1.5rem;text-align:center;position:relative;overflow:hidden}
+    .gain-card.highlight{background:rgba(8,30,15,.6);border-color:var(--green-border)}
+    .gain-card::after{content:attr(data-bg);position:absolute;right:.5rem;top:.3rem;font-family:var(--fh);font-size:3rem;font-weight:800;color:rgba(34,197,94,.04);pointer-events:none}
+    .gain-num{font-family:var(--fh);font-size:2rem;font-weight:800;color:var(--green);line-height:1;margin-bottom:.3rem;letter-spacing:-.03em}
+    .gain-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;line-height:1.5}
+
+    /* PROBLEMS */
+    .problems-list{display:flex;flex-direction:column;gap:1rem;margin-bottom:3rem}
+    .problem{display:flex;gap:1.2rem;align-items:flex-start;background:var(--s1);border:1px solid var(--border);border-left:3px solid;padding:1.25rem;border-radius:0 6px 6px 0}
+    .problem.critical{border-left-color:#EF4444}
+    .problem.warning{border-left-color:var(--gold)}
+    .problem.ok{border-left-color:var(--green)}
+    .problem-icon{font-size:1.2rem;flex-shrink:0;margin-top:.1rem}
+    .problem-body h4{font-family:var(--fh);font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+    .problem-body p{font-size:.83rem;color:var(--muted);line-height:1.7}
+    .problem-tag{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .5rem;border-radius:2px;margin-top:.5rem}
+    .tag-critical{background:rgba(239,68,68,.1);color:#EF4444;border:1px solid rgba(239,68,68,.2)}
+    .tag-warning{background:rgba(245,166,35,.1);color:var(--gold);border:1px solid rgba(245,166,35,.2)}
+    .tag-fixed{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+
+    /* TIMELINE */
+    .timeline{position:relative;padding-left:2rem;margin-bottom:3rem}
+    .timeline::before{content:'';position:absolute;left:.4rem;top:.5rem;bottom:.5rem;width:1px;background:var(--border)}
+    .tl-item{position:relative;margin-bottom:2rem;padding-left:.5rem}
+    .tl-item::before{content:'';position:absolute;left:-1.65rem;top:.3rem;width:10px;height:10px;border-radius:50%;background:var(--s2);border:2px solid var(--border)}
+    .tl-item.done::before{background:var(--green);border-color:var(--green)}
+    .tl-item.active-now::before{background:var(--fb);border-color:var(--fb);box-shadow:0 0 0 3px rgba(24,119,242,.2)}
+    .tl-week{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+    .tl-week.g{color:var(--green)}
+    .tl-title{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+    .tl-desc{font-size:.82rem;color:var(--muted);line-height:1.7}
 
     /* FOOTER */
-    .report-footer {
-      background: #1e293b; color: rgba(255,255,255,0.6);
-      text-align: center; padding: 2rem; font-size: .82rem; margin-top: 2rem;
+    footer{background:var(--s1);border-top:1px solid var(--border);padding:2rem 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    footer p{font-size:.78rem;color:var(--muted)}
+    footer a{font-size:.78rem;color:var(--text);text-decoration:none}
+
+    @media(max-width:768px){
+      .ba-grid{grid-template-columns:1fr;gap:1rem}
+      .ba-arrow{flex-direction:row}
+      .overview{grid-template-columns:1fr}
+      .score-ring{margin:0 auto}
     }
-    .report-footer strong { color: #fff; }
   </style>
 </head>
 <body>
 
-<a class="back" href="../../index.html">← Retour</a>
+<a class="back" href="../../">← Portfolio</a>
 
 <!-- HEADER -->
-<div class="report-header">
-  <span class="badge">Audit SEO Complet</span>
-  <h1>Rapport SEO — ModeAlger.dz</h1>
-  <p>Analyse technique, on-page et off-page complète</p>
-  <div class="report-meta">
-    <span><strong>Site analysé :</strong> modealger.dz</span>
-    <span><strong>Date :</strong> Mars 2026</span>
-    <span><strong>Auditrice :</strong> Chahinez</span>
-    <span><strong>Secteur :</strong> E-commerce Mode</span>
-  </div>
-</div>
-
-<div class="container">
-
-  <!-- SCORES -->
-  <div class="score-overview">
-    <div class="score-card">
-      <div class="score-ring" style="background: rgba(249,115,22,0.1); color: #f97316;">52</div>
-      <label>Score Global</label>
+<header>
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="fb-logo">f</div>
+      <div class="header-title">
+        <h1>Boutique Bloom Montréal — Audit Facebook Ads</h1>
+        <p>Rapport complet · Campagnes Meta Ads · Février–Mars 2026</p>
+      </div>
     </div>
-    <div class="score-card">
-      <div class="score-ring" style="background: rgba(239,68,68,0.1); color: #ef4444;">38</div>
-      <label>Technique</label>
-    </div>
-    <div class="score-card">
-      <div class="score-ring" style="background: rgba(249,115,22,0.1); color: #f97316;">61</div>
-      <label>On-Page</label>
-    </div>
-    <div class="score-card">
-      <div class="score-ring" style="background: rgba(34,197,94,0.1); color: #22c55e;">74</div>
-      <label>Contenu</label>
-    </div>
-    <div class="score-card">
-      <div class="score-ring" style="background: rgba(239,68,68,0.1); color: #ef4444;">29</div>
-      <label>Vitesse</label>
+    <div class="header-badges">
+      <span class="badge badge-green">✓ OPTIMISÉ</span>
+      <span class="badge badge-blue">Budget : 2 000$/mois</span>
+      <span class="badge badge-gold">Mode : Boutique en ligne</span>
     </div>
   </div>
+  <div class="tabs">
+    <div class="tab active">Résumé exécutif</div>
+    <div class="tab">Analyse détaillée</div>
+    <div class="tab">Recommandations</div>
+    <div class="tab">Calendrier</div>
+  </div>
+</header>
 
-  <!-- TECHNIQUE -->
-  <div class="section">
-    <div class="section-title"><span class="icon">⚙️</span> Problèmes Techniques Critiques</div>
-    <div class="issues">
-      <div class="issue critical">
-        <div class="issue-header">
-          <span class="issue-title">Pas de HTTPS sur les sous-pages produit</span>
-          <span class="priority critical">Critique</span>
-        </div>
-        <p>27 URLs produit servent encore en HTTP. Google pénalise les sites mixtes et Chrome affiche une alerte "Non sécurisé".</p>
-        <div class="fix">→ Forcer HTTPS dans .htaccess : RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</div>
+<main>
+
+  <!-- OVERVIEW -->
+  <div class="overview">
+    <div class="score-ring">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#1E2533" stroke-width="10"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#22C55E" stroke-width="10"
+          stroke-dasharray="364" stroke-dashoffset="73" stroke-linecap="round"/>
+      </svg>
+      <div class="score-text">
+        <div class="num">80</div>
+        <div class="label">Score</div>
       </div>
-      <div class="issue critical">
-        <div class="issue-header">
-          <span class="issue-title">Temps de chargement : 8.4 secondes (mobile)</span>
-          <span class="priority critical">Critique</span>
-        </div>
-        <p>Les images produit sont servies sans compression (format PNG jusqu'à 3.2 MB). Core Web Vitals LCP > 4s.</p>
-        <div class="fix">→ Convertir toutes les images en WebP. Implémenter lazy loading. Compresser via TinyPNG ou Squoosh.</div>
-      </div>
-      <div class="issue warning">
-        <div class="issue-header">
-          <span class="issue-title">Sitemap.xml manquant</span>
-          <span class="priority warning">Important</span>
-        </div>
-        <p>Aucun sitemap soumis à Google Search Console. Les nouvelles pages produit mettent 3-6 semaines à être indexées.</p>
-        <div class="fix">→ Générer sitemap.xml avec toutes les URLs produit et le soumettre dans Google Search Console.</div>
-      </div>
-      <div class="issue warning">
-        <div class="issue-header">
-          <span class="issue-title">Balises canonical dupliquées</span>
-          <span class="priority warning">Important</span>
-        </div>
-        <p>Les pages de filtrage (/robes?couleur=rouge) génèrent du contenu dupliqué sans canonical correctement défini.</p>
-        <div class="fix">→ Ajouter &lt;link rel="canonical" href="URL-principale"&gt; sur toutes les pages filtrées.</div>
+    </div>
+    <div class="overview-details">
+      <h2>Score final : 80/100 — Excellent</h2>
+      <p>Après restructuration complète des campagnes, optimisation des audiences et refonte des visuels publicitaires, les performances ont été transformées. Le ROAS est passé de 1.4× à 3.8× en 6 semaines.</p>
+      <div class="overview-tags">
+        <span class="badge badge-green">ROAS +171%</span>
+        <span class="badge badge-green">CPC −71%</span>
+        <span class="badge badge-green">CTR +250%</span>
+        <span class="badge badge-blue">Portée ×2.4</span>
       </div>
     </div>
   </div>
 
-  <!-- ON-PAGE -->
-  <div class="section">
-    <div class="section-title"><span class="icon">📝</span> Analyse On-Page</div>
-    <div class="checklist">
-      <div class="check-item fail">Balises title manquantes sur 34 pages produit (sur 89 analysées)</div>
-      <div class="check-item fail">Meta descriptions identiques sur toutes les catégories</div>
-      <div class="check-item warn">Balises H1 absentes sur 12 pages de catégorie</div>
-      <div class="check-item warn">Texte alternatif manquant sur 78% des images produit</div>
-      <div class="check-item pass">Structure URL claire et lisible (/robes/ete-2026/)</div>
-      <div class="check-item pass">Maillage interne correct entre catégories principales</div>
-      <div class="check-item pass">Fil d'Ariane (breadcrumb) présent et correctement balisé</div>
+  <!-- BEFORE / AFTER -->
+  <div class="section-title">Comparaison Avant / Après</div>
+  <h3 class="ba-title">En 6 semaines : <span>+171% de revenus publicitaires</span></h3>
+  <div class="ba-grid">
+    <div class="ba-col before">
+      <div class="ba-period b">— Avant optimisation</div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">ROAS (Retour sur dépenses)</div>
+        <div class="ba-metric-val bad">1.4×</div>
+        <div class="ba-metric-sub">Objectif minimum : 2.5×</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">CPC (Coût par clic)</div>
+        <div class="ba-metric-val bad">$3.20</div>
+        <div class="ba-metric-sub">Budget brûlé rapidement</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">CTR (Taux de clic)</div>
+        <div class="ba-metric-val bad">0.6%</div>
+        <div class="ba-metric-sub">Moyenne secteur : 1.5%</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">Coût par achat</div>
+        <div class="ba-metric-val bad">$142</div>
+        <div class="ba-metric-sub">Trop élevé pour la marge</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">Portée mensuelle</div>
+        <div class="ba-metric-val bad">18 400</div>
+        <div class="ba-metric-sub">personnes</div>
+      </div>
+    </div>
+
+    <div class="ba-arrow">
+      <span>APRÈS<br>6 SEM.</span>
+      →
+    </div>
+
+    <div class="ba-col after">
+      <div class="ba-period a">✓ Après optimisation</div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">ROAS (Retour sur dépenses)</div>
+        <div class="ba-metric-val good">3.8×</div>
+        <div class="ba-metric-sub">+171% vs situation initiale</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">CPC (Coût par clic)</div>
+        <div class="ba-metric-val good">$0.94</div>
+        <div class="ba-metric-sub">−71% — budget optimisé</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">CTR (Taux de clic)</div>
+        <div class="ba-metric-val good">2.1%</div>
+        <div class="ba-metric-sub">+250% — visuels refaits</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">Coût par achat</div>
+        <div class="ba-metric-val good">$38</div>
+        <div class="ba-metric-sub">−73% — audiences affinées</div>
+      </div>
+      <div class="ba-metric">
+        <div class="ba-metric-name">Portée mensuelle</div>
+        <div class="ba-metric-val good">44 200</div>
+        <div class="ba-metric-sub">personnes — ×2.4</div>
+      </div>
     </div>
   </div>
 
-  <!-- ACTION PLAN -->
-  <div class="section">
-    <div class="section-title"><span class="icon">🎯</span> Plan d'Action Priorisé</div>
-    <table class="action-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Action</th>
-          <th>Impact</th>
-          <th>Effort</th>
-          <th>Délai</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>1</strong></td>
-          <td>Forcer HTTPS sur toutes les pages</td>
-          <td>🔴 Très élevé</td>
-          <td>1h</td>
-          <td>Immédiat</td>
-        </tr>
-        <tr>
-          <td><strong>2</strong></td>
-          <td>Compresser et convertir images en WebP</td>
-          <td>🔴 Très élevé</td>
-          <td>4h</td>
-          <td>Semaine 1</td>
-        </tr>
-        <tr>
-          <td><strong>3</strong></td>
-          <td>Générer et soumettre sitemap.xml</td>
-          <td>🟠 Élevé</td>
-          <td>1h</td>
-          <td>Semaine 1</td>
-        </tr>
-        <tr>
-          <td><strong>4</strong></td>
-          <td>Rédiger title + meta uniques pour chaque produit</td>
-          <td>🟠 Élevé</td>
-          <td>8h</td>
-          <td>Semaine 2</td>
-        </tr>
-        <tr>
-          <td><strong>5</strong></td>
-          <td>Ajouter alt text sur toutes les images</td>
-          <td>🟡 Moyen</td>
-          <td>3h</td>
-          <td>Semaine 2</td>
-        </tr>
-        <tr>
-          <td><strong>6</strong></td>
-          <td>Corriger les canonical sur pages filtrées</td>
-          <td>🟡 Moyen</td>
-          <td>2h</td>
-          <td>Semaine 3</td>
-        </tr>
-      </tbody>
-    </table>
+  <!-- GAINS -->
+  <div class="section-title">Gains clés</div>
+  <div class="gains-grid">
+    <div class="gain-card highlight" data-bg="+171">
+      <div class="gain-num">+171%</div>
+      <div class="gain-label">Revenus<br>publicitaires</div>
+    </div>
+    <div class="gain-card" data-bg="−71">
+      <div class="gain-num">−71%</div>
+      <div class="gain-label">Coût<br>par clic</div>
+    </div>
+    <div class="gain-card" data-bg="+250">
+      <div class="gain-num">+250%</div>
+      <div class="gain-label">Taux de clic<br>(CTR)</div>
+    </div>
+    <div class="gain-card" data-bg="−73">
+      <div class="gain-num">−73%</div>
+      <div class="gain-label">Coût<br>par achat</div>
+    </div>
+    <div class="gain-card highlight" data-bg="×2.4">
+      <div class="gain-num">×2.4</div>
+      <div class="gain-label">Portée<br>mensuelle</div>
+    </div>
   </div>
 
-  <!-- CONCLUSION -->
-  <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:2rem; margin-bottom:2rem;">
-    <h3 style="font-size:1.1rem; margin-bottom:.75rem;">📌 Conclusion</h3>
-    <p style="color:var(--muted); line-height:1.8; font-size:.9rem;">
-      Le site ModeAlger.dz présente un fort potentiel SEO freiné par des problèmes techniques basiques. En appliquant les 3 premières actions du plan (HTTPS + images + sitemap), une amélioration de <strong>+25 à +40% de trafic organique</strong> est attendue dans les 60-90 jours. Le contenu produit est de qualité — c'est l'infrastructure technique qui pénalise le référencement actuel.
-    </p>
+  <!-- PROBLEMS FOUND -->
+  <div class="section-title">Problèmes identifiés lors de l'audit</div>
+  <div class="problems-list">
+    <div class="problem critical">
+      <div class="problem-icon">🚨</div>
+      <div class="problem-body">
+        <h4>Ciblage trop large — audiences non segmentées</h4>
+        <p>Les 3 campagnes actives ciblaient la même audience générique 18–55 ans, QC — aucune distinction entre prospects froids, tièdes et clients existants. Budget gaspillé sur des utilisateurs non qualifiés.</p>
+        <span class="problem-tag tag-critical">CRITIQUE</span>
+        <span class="problem-tag tag-fixed">✓ Corrigé · Sem. 1</span>
+      </div>
+    </div>
+    <div class="problem critical">
+      <div class="problem-icon">🖼️</div>
+      <div class="problem-body">
+        <h4>Visuels statiques — aucun format vidéo ni Reels</h4>
+        <p>100% des publicités utilisaient des images JPG de faible résolution. L'algorithme Meta pénalise les publicités avec un faible engagement — les visuels n'invitaient pas au clic.</p>
+        <span class="problem-tag tag-critical">CRITIQUE</span>
+        <span class="problem-tag tag-fixed">✓ Corrigé · Sem. 2</span>
+      </div>
+    </div>
+    <div class="problem warning">
+      <div class="problem-icon">💰</div>
+      <div class="problem-body">
+        <h4>Répartition budgétaire déséquilibrée</h4>
+        <p>80% du budget alloué à la phase de prospection, aucune campagne de retargeting. Les visiteurs qui ont consulté le site sans acheter n'étaient pas relancés — perte de conversions faciles.</p>
+        <span class="problem-tag tag-warning">IMPORTANT</span>
+        <span class="problem-tag tag-fixed">✓ Corrigé · Sem. 2</span>
+      </div>
+    </div>
+    <div class="problem warning">
+      <div class="problem-icon">📊</div>
+      <div class="problem-body">
+        <h4>Pixel Meta mal configuré — données de conversion incomplètes</h4>
+        <p>Le pixel ne remontait que les visites — aucun événement d'ajout au panier, initiation de paiement ni achat. Impossible d'optimiser pour les conversions réelles.</p>
+        <span class="problem-tag tag-warning">IMPORTANT</span>
+        <span class="problem-tag tag-fixed">✓ Corrigé · Sem. 1</span>
+      </div>
+    </div>
+    <div class="problem ok">
+      <div class="problem-icon">✍️</div>
+      <div class="problem-body">
+        <h4>Copywriting des annonces générique</h4>
+        <p>Les textes des publicités ne mentionnaient ni l'origine québécoise des produits, ni les délais de livraison, ni les promotions en cours — éléments de différenciation pourtant forts pour le marché local.</p>
+        <span class="problem-tag tag-warning">MINEUR</span>
+        <span class="problem-tag tag-fixed">✓ Corrigé · Sem. 3</span>
+      </div>
+    </div>
   </div>
 
-</div>
+  <!-- TIMELINE -->
+  <div class="section-title">Calendrier d'optimisation — 6 semaines</div>
+  <div class="timeline">
+    <div class="tl-item done">
+      <div class="tl-week g">Semaine 1 — Audit & corrections urgentes</div>
+      <div class="tl-title">Reconfiguration du Pixel Meta + arrêt des campagnes déficitaires</div>
+      <div class="tl-desc">Installation correcte du pixel avec tous les événements (ViewContent, AddToCart, Purchase). Pause des 2 campagnes à ROAS négatif. Budget redirigé vers la campagne la plus performante.</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-week g">Semaine 2 — Restructuration des campagnes</div>
+      <div class="tl-title">Architecture TOFU / MOFU / BOFU + lancement retargeting</div>
+      <div class="tl-desc">Création de 3 ensembles d'annonces distincts : prospection (Lookalike 2%), engagement (visiteurs 30j), retargeting panier abandonné (72h). Allocation : 50% / 20% / 30%.</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-week g">Semaine 3 — Refonte créative</div>
+      <div class="tl-title">Nouveaux visuels vidéo + A/B testing copywriting</div>
+      <div class="tl-desc">Production de 6 vidéos courtes (15s) mettant en valeur les produits. Test de 3 angles de copywriting différents : promotion, livraison gratuite, origine québécoise. Gagnant : angle local +38% CTR.</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-week g">Semaines 4–6 — Optimisation continue</div>
+      <div class="tl-title">Scaling des gagnants + optimisation des enchères</div>
+      <div class="tl-desc">Augmentation progressive du budget sur les audiences gagnantes (+20%/semaine). Passage en stratégie d'enchères "Coût minimum" puis "Coût cible" à 38$/achat. ROAS stable à 3.8× en semaine 6.</div>
+    </div>
+  </div>
 
-<div class="report-footer">
-  <p>Rapport réalisé par <strong>Chahinez</strong> · Freelance SEO & Marketing Digital · Alger, Algérie</p>
-  <p style="margin-top:.4rem;">Démo portfolio — <strong>chahinez.vercel.app</strong></p>
-</div>
+</main>
+
+<footer>
+  <p>Rapport réalisé par <strong>Chahinez</strong> — Freelance Marketing Digital</p>
+  <a href="../../">← Retour au portfolio</a>
+</footer>
 
 </body>
 </html>
